@@ -93,6 +93,8 @@ extension Logger {
     // MARK: Private Properties
     
     private var menuUpdateObservers: [Task<Void, Never>] = []
+    private var escapeKeyMonitor: Any?
+    private var windowCloseObserver: (any NSObjectProtocol)?
     
     private lazy var settingsWindowController = SettingsWindowController<SettingsPane>()
     private weak var aboutPanel: NSPanel?
@@ -165,9 +167,10 @@ extension Logger {
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         
-        RemoteEditingController.shared.start()
+        // fork: rmate server and iCloud settings sync are not started at launch to speed up startup
         KeyBindingManager.shared.applyShortcutsToMainMenu()
-        CloudSettingsManager.shared.start()
+        self.installEscapeKeyMonitor()
+        self.installHideAfterLastWindowObserver()
         
         NSApp.servicesProvider = ServicesProvider()
         NSApp.registerServicesMenuSendTypes([.fileURL], returnTypes: [])
@@ -175,17 +178,92 @@ extension Logger {
         
         let lastVersion = UserDefaults.standard[.lastVersion].flatMap(Int.init)
         
-        // show What's New panel for the latest minor update
-        if let lastVersion, lastVersion < NewFeature.buildNumber {
-            self.showWhatsNew(nil)
-        }
-        
         // store the latest version
         // -> Migration processes should be completed up to this point.
         let thisVersion = Bundle.main.bundleVersion!
         if lastVersion == nil || Int(thisVersion)! > lastVersion! {
             UserDefaults.standard[.lastVersion] = thisVersion
         }
+    }
+    
+    
+    /// Quits the app when the last window is closed, unless the user chose to keep it running in the background (fork feature).
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        
+        UserDefaults.standard[.quitsAfterLastWindowClosed]
+    }
+    
+    
+    /// Hides the app after the last window closes while it keeps running in the background (fork feature),
+    /// so the keyboard focus returns to the previously active app.
+    private func installHideAfterLastWindowObserver() {
+        
+        self.windowCloseObserver = NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { notification in
+            let closingWindow = notification.object as? NSWindow
+            
+            MainActor.assumeIsolated {
+                guard !UserDefaults.standard[.quitsAfterLastWindowClosed] else { return }
+                
+                // wait until the window is actually gone
+                DispatchQueue.main.async {
+                    let hasWindow = NSApp.windows.contains {
+                        $0 !== closingWindow && $0.isVisible && ($0.canBecomeMain || $0.canBecomeKey)
+                    }
+                    
+                    guard !hasWindow, NSApp.isActive else { return }
+                    
+                    NSApp.hide(nil)
+                }
+            }
+        }
+    }
+    
+    
+    /// Makes a menu item that is assigned to the Escape key (fork feature) work.
+    ///
+    /// AppKit does not trigger menu items for a bare Escape key, because the key is delivered to the responder chain as `cancelOperation(_:)`.
+    private func installEscapeKeyMonitor() {
+        
+        self.escapeKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event -> NSEvent? in
+            guard
+                event.keyCode == 53,
+                event.modifierFlags.intersection(.deviceIndependentFlagsMask).subtracting([.capsLock, .numericPad, .function]).isEmpty,
+                let window = NSApp.keyWindow,
+                window.attachedSheet == nil,
+                let mainMenu = NSApp.mainMenu
+            else { return event }
+            
+            // react only in the main text editor (not in Find, Settings, other panels, or text fields)
+            // -> keep Escape for leaving multi-cursor mode.
+            guard let editor = window.firstResponder as? EditorTextView,
+                  !editor.hasMultipleInsertions
+            else { return event }
+            
+            guard let item = Self.escapeMenuItem(in: mainMenu),
+                  let menu = item.menu
+            else { return event }
+            
+            menu.update()
+            guard item.isEnabled else { return event }
+            
+            menu.performActionForItem(at: menu.index(of: item))
+            return nil
+        }
+    }
+    
+    
+    /// Finds the menu item whose key equivalent is the bare Escape key.
+    private static func escapeMenuItem(in menu: NSMenu) -> NSMenuItem? {
+        
+        for item in menu.items {
+            if item.keyEquivalent == "\u{1b}", item.keyEquivalentModifierMask.intersection(.deviceIndependentFlagsMask).isEmpty {
+                return item
+            }
+            if let submenu = item.submenu, let found = self.escapeMenuItem(in: submenu) {
+                return found
+            }
+        }
+        return nil
     }
     
     

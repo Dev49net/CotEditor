@@ -151,9 +151,8 @@ private final class ShortcutTextField: NSTextField, NSTextViewDelegate {
         self.keyDownMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [unowned self] event -> NSEvent? in
             guard let shortcut = Shortcut(keyDownEvent: event) else { return event }
             
-            if event.keyCode == 53, shortcut.modifiers.isEmpty {  // single Escape
-                // treat as cancel
-            } else if event.specialKey == .delete, shortcut.modifiers.isEmpty {  // single Delete
+            // Escape is recordable like other keys (fork change); click elsewhere to cancel recording.
+            if event.specialKey == .delete, shortcut.modifiers.isEmpty {  // single Delete
                 // treat as delete
                 self.objectValue = nil
             } else {

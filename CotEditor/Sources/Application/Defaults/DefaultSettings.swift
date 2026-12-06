@@ -36,6 +36,7 @@ struct DefaultSettings {
         [
             // General
             .quitAlwaysKeepsWindows: true,
+            .quitsAfterLastWindowClosed: true,
             .noDocumentOnLaunchOption: NoDocumentOnLaunchOption.untitledDocument.rawValue,
             .enablesAutosaveInPlace: true,
             .documentConflictOption: DocumentConflictOption.revert.rawValue,

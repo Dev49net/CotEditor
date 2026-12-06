@@ -392,6 +392,25 @@ struct ShortcutTests {
     }
     
     
+    /// Tests that Escape can be assigned without modifiers (fork feature).
+    @Test func escapeAlone() {
+        
+        #expect(Shortcut("\u{1b}", modifiers: [])?.isAssignable == true)
+    }
+    
+    
+    /// Tests that Escape round-trips through the stored representation as plain text.
+    @Test func escapeKeySpecRoundTrip() throws {
+        
+        let shortcut = try #require(Shortcut("\u{1b}", modifiers: .command))
+        
+        #expect(shortcut.keySpecChars == "@\\033")
+        #expect(Shortcut(keySpecChars: shortcut.keySpecChars) == shortcut)
+        #expect(Shortcut(keySpecChars: "\\033") == Shortcut("\u{1b}", modifiers: []))
+        #expect(shortcut.symbol.hasSuffix("esc"))
+    }
+    
+    
     /// Tests that an empty key remains invalid after mutating a shortcut.
     ///
     /// - Throws: If creating the shortcut fails.

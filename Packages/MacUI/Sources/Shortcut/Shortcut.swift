@@ -93,7 +93,9 @@ public struct Shortcut: Sendable {
         let keySpecCharCandidates = ModifierKey.keySpecCases.map(\.keySpecChar)
         let modifierCharacters = keySpecChars.unicodeScalars.dropLast().prefix(while: keySpecCharCandidates.contains)
         var keyEquivalent = String(keySpecChars.unicodeScalars.dropFirst(modifierCharacters.count))
-        if keyEquivalent.first == "\\", keyEquivalent.count > 1 {
+        if keyEquivalent == Self.escapeKeySpec {
+            keyEquivalent = "\u{1b}"
+        } else if keyEquivalent.first == "\\", keyEquivalent.count > 1 {
             keyEquivalent.removeFirst()
         }
         let modifiers = ModifierKey.keySpecCases
@@ -195,6 +197,11 @@ public struct Shortcut: Sendable {
             .map { String($0.keySpecChar) }
             .joined()
         
+        // Escape is stored as text because a raw control character is invalid in XML property lists.
+        if shortcut.keyEquivalent == "\u{1b}" {
+            return modifierCharacters + Self.escapeKeySpec
+        }
+        
         if let first = shortcut.keyEquivalent.unicodeScalars.first,
            ModifierKey.keySpecCases.contains(where: { $0.keySpecChar == first }) || first == "\\"
         {
@@ -295,8 +302,13 @@ public struct Shortcut: Sendable {
     
     // MARK: Private Methods
     
+    /// The stored representation of the Escape key, in the Cocoa key-binding notation.
+    private static let escapeKeySpec = "\\033"
+    
+    
     /// Some special keys allowed to assign without modifier keys.
     private static let singleKeys: [NSEvent.SpecialKey] = [
+        .escape,
         .home,
         .end,
         .pageUp,
@@ -423,7 +435,7 @@ public struct Shortcut: Sendable {
         .clearDisplay: "⌧",
         .clearLine: "⌧",
         .help: "Help",
-        .escape: "⎋",
+        .escape: "esc",
         .f1: "F1",
         .f2: "F2",
         .f3: "F3",

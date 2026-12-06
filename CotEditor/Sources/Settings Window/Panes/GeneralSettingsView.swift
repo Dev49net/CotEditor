@@ -56,6 +56,7 @@ struct GeneralSettingsView: View {
     @Namespace private var accessibility
     
     @AppStorage(.quitAlwaysKeepsWindows) private var quitAlwaysKeepsWindows: Bool
+    @AppStorage(.quitsAfterLastWindowClosed) private var quitsAfterLastWindowClosed: Bool
     @AppStorage(.noDocumentOnLaunchOption) private var noDocumentOnLaunchOption: NoDocumentOnLaunchOption
     @AppStorage(.enablesAutosaveInPlace) private var enablesAutosaveInPlace: Bool
     @AppStorage(.syncsSettings) private var syncsSettings: Bool
@@ -91,6 +92,11 @@ struct GeneralSettingsView: View {
                         } message: {
                             Text(.init("NextSessionApplicationConfirmation.nextAfterNext.message", defaultValue: "The app’s behavior will change from the next launch after that one.", table: "GeneralSettings"))
                         }
+                    
+                    Toggle(isOn: $quitsAfterLastWindowClosed) {
+                        Text("Quit after the last window is closed")
+                        Text("Turn off to keep CotEditor running in the background so files open faster.")
+                    }
                     
                     Text("When nothing else is open:", tableName: "GeneralSettings")
                         .accessibilityLabeledPair(role: .label, id: "noDocumentOnLaunchOption", in: self.accessibility)

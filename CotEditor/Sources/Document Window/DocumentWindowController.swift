@@ -103,7 +103,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         let viewController = WindowContentViewController(document: document, directoryDocument: directoryDocument)
         let window = DocumentWindow(contentViewController: viewController)
         window.styleMask.update(with: .fullSizeContentView)
-        window.animationBehavior = .documentWindow
+        window.animationBehavior = .none  // fork: skip the open animation to show content sooner
         window.setFrameAutosaveName(self.windowAutosaveName)
         window.setFrameUsingName(self.windowAutosaveName)
         

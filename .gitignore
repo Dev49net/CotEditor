@@ -12,3 +12,13 @@ default.profraw
 .build
 .swiftpm
 Packages/*/Package.resolved
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Local build output
+/build.noindex/
