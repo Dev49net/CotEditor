@@ -41,7 +41,7 @@ struct DefaultSettings {
             .enablesAutosaveInPlace: true,
             .documentConflictOption: DocumentConflictOption.revert.rawValue,
             .syncsSettings: true,
-            .suppressesInconsistentLineEndingAlert: false,
+            .suppressesInconsistentLineEndingAlert: true,  // fork: never ask about inconsistent line endings
             .checksUpdatesForBeta: false,
             
             // Appearance

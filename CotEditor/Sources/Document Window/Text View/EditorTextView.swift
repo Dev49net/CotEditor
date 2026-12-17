@@ -156,6 +156,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     private var isTypingPairedQuotes = false
     
     private var mouseDownPoint: NSPoint = .zero
+    private var didOpenLinkOnClick = false
     private var needsUpdateInsertionIndicators = false
     
     private lazy var overscrollResizingDebouncer = Debouncer { [weak self] in self?.invalidateOverscrollRate() }
@@ -214,6 +215,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.isRichText = false
         self.allowedWritingToolsResultOptions = .plainText
         self.linkTextAttributes?.removeValue(forKey: .foregroundColor)
+        self.linkTextAttributes?.removeValue(forKey: .cursor)  // fork: links open only with Command-click
         
         // avoid AppKit falling back to Last Resort while fixing attributes during the initial setup
         self.typingAttributes[.font] = self.font ?? .systemFont(ofSize: 0)
@@ -442,6 +444,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.mouseDownPoint = self.convert(event.locationInWindow, from: nil)
         self.isPerformingRectangularSelection = event.modifierFlags.contains(.option)
         self.needsUpdateInsertionIndicators = true  // to draw dummy indicator for proper one while selecting
+        self.didOpenLinkOnClick = false
         
         let selectedRange = self.selectedRange.isEmpty ? self.selectedRange : nil
         
@@ -468,11 +471,27 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         }
         
         // add/remove insertion point at clicked point
-        if event.modifierFlags.contains(.command), event.clickCount == 1, !isDragged {
+        if event.modifierFlags.contains(.command), event.clickCount == 1, !isDragged, !self.didOpenLinkOnClick {
             self.modifyInsertionPoint(at: point)
         }
         
         self.isPerformingRectangularSelection = false
+    }
+    
+    
+    /// Opens a clicked link only when the Command key is held (fork feature); a plain click just moves the cursor.
+    override func clicked(onLink link: Any, at charIndex: Int) {
+        
+        guard let event = NSApp.currentEvent, event.modifierFlags.contains(.command) else {
+            // place the insertion point at the clicked location as if the text were not a link
+            let point = NSApp.currentEvent.map { self.convert($0.locationInWindow, from: nil) } ?? self.mouseDownPoint
+            let location = self.characterIndexForInsertion(at: point)
+            self.setSelectedRange(NSRange(location: location, length: 0))
+            return
+        }
+        
+        self.didOpenLinkOnClick = true
+        super.clicked(onLink: link, at: charIndex)
     }
     
     

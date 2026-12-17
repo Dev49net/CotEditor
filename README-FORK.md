@@ -28,6 +28,11 @@ The upstream README is in `README.md`.
   - Window open animation is disabled (`animationBehavior = .none` in `DocumentWindowController`).
   - Profiling showed app-controlled launch cost is small (~60-100 ms of ~390 ms); keeping the app
     resident (the setting above) is the main speedup.
+- **Links open only with ⌘-click** (`EditorTextView.clicked(onLink:at:)`). A plain click on a detected
+  URL just places the cursor there, and the pointing-hand cursor is no longer shown over links.
+  ⌘-click on a link opens it and does *not* add a multi-cursor insertion point (⌘-click elsewhere still does).
+- **Inconsistent line endings alert is off by default** (`suppressesInconsistentLineEndingAlert` defaults to
+  `true`). Re-enable it under Settings > General > Warnings.
 - **Bundle ID** `net.dev49.CotEditor`, and permanent ad-hoc signing (see below).
 - The checkbox label is English only (not localized).
 
