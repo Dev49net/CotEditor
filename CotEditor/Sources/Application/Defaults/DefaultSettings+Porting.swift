@@ -53,6 +53,7 @@ extension DefaultSettings {
         .windowWidth,
         .windowHeight,
         .showLineNumbers,
+        .showsGitChanges,
         .showInvisibles,
         .showInvisibleNewLine,
         .showInvisibleTab,
@@ -105,5 +106,8 @@ extension DefaultSettings {
         // Snippet
         .snippets,
         .fileDropArray,
+        
+        // Integration
+        .prefersEditorConfig,
     ]
 }

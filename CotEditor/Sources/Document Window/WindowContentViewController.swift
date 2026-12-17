@@ -25,7 +25,6 @@
 
 import AppKit
 import SwiftUI
-import Combine
 import ControlUI
 import Defaults
 
@@ -50,7 +49,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
     
     private var versionBrowserObservers: [any NSObjectProtocol] = []
     
-    private var defaultsObserver: AnyCancellable?
+    private var defaultsObserver: DefaultsObservation?
     
     
     // MARK: Split View Controller Methods
@@ -106,9 +105,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         let statusBarController = NSSplitViewItemAccessoryViewController()
         statusBarController.view = NSHostingView(rootView: StatusBar(model: self.statusBarModel))
         statusBarController.isHidden = !UserDefaults.standard[.showStatusBar]
-        if #unavailable(macOS 27) {
-            statusBarController.automaticallyAppliesContentInsets = false
-        }
+        statusBarController.automaticallyAppliesContentInsets = false
         self.contentViewItem.addBottomAlignedAccessoryViewController(statusBarController)
         self.addSplitViewItem(self.contentViewItem)
         
@@ -127,8 +124,9 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         self.addSplitViewItem(self.inspectorViewItem)
         
         // observe user defaults for status bar
-        self.defaultsObserver = UserDefaults.standard.publisher(for: .showStatusBar)
-            .sink { statusBarController.animator().isHidden = !$0 }
+        self.defaultsObserver = UserDefaults.standard.observe(.showStatusBar) {
+            statusBarController.animator().isHidden = !$0
+        }
     }
     
     

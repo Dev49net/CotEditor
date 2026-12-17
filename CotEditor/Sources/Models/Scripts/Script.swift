@@ -117,7 +117,7 @@ struct ScriptFileError: LocalizedError {
         switch self.code {
             case .permission:
                 String(localized: "ScriptFileError.permission.recoverySuggestion",
-                       defaultValue: "Check the permission of the script file.")
+                       defaultValue: "Check the script file’s permissions.")
             default:
                 String(localized: "ScriptFileError.recoverySuggestion",
                        defaultValue: "Check the script file.")
@@ -132,6 +132,7 @@ enum ScriptError: LocalizedError {
     case noInputTarget
     case noOutputTarget
     case notEditable
+    case documentChanged
     
     
     var errorDescription: String? {
@@ -148,6 +149,9 @@ enum ScriptError: LocalizedError {
             case .notEditable:
                 String(localized: "ScriptError.notEditable.description",
                        defaultValue: "The document is not editable.")
+            case .documentChanged:
+                String(localized: "ScriptError.documentChanged.description",
+                       defaultValue: "The document couldn’t be updated because it was modified while the script was running.")
         }
     }
 }

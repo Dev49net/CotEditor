@@ -1,6 +1,59 @@
 # Change Log
 
-7.2.1 (unreleased)
+7.3.0 (unreleased)
+--------------------------
+
+### New Features
+
+- Show changes in Git repositories by marking the lines and files changed since the last commit in the line number view and the file browser.
+- Add a button to the filter field in the file browser to show only the files with Git changes.
+- Add the Jump to Next Git Change and Jump to Previous Git Change commands to the Find menu to move between the lines changed since the last commit.
+- Support EditorConfig to make the editor follow the settings in `.editorconfig` files for the documents in the folders that CotEditor can read.
+- Add the “Insert Sequential Numbers” command to the Text menu.
+- Add Outline to the VoiceOver rotor in the editor to move between outline items.
+
+
+### Improvements
+
+- Introduce the new features in all the updates since the last launch in the What’s New window, and make the features in earlier versions viewable by switching pages.
+- Polish the wording of labels and messages throughout the app.
+- Add the Move Up and Move Down commands to the context menu of the reorderable lists in the Settings and the Multiple Replace window to change the order without dragging.
+- Improve VoiceOver support.
+- Lay out the entire text right after opening documents of typical size so that the scroller reflects the full length of the document even when lines are wrapped.
+- Apply UNIX script output to the original range, and don’t apply it if the document’s text changes while the script runs.
+- Reduce memory usage and the risk of a crash when replacing all matches in a huge document.
+- Limit tree-sitter-based syntax highlighting to 20,000,000 characters to reduce memory usage and the risk of a crash in huge documents.
+- Improve smart indentation in Erlang, Fortran, and MATLAB.
+- Update the MATLAB syntax to support more functions and keywords (thanks to Yves!).
+- Update tree-sitter-c-sharp to 0.25.0.
+- Update tree-sitter-scala to 0.26.15.
+- [trivial] Tweak the status bar appearance.
+- [trivial] Improve the appearance of the sample line in the Sort by Pattern dialog.
+- [trivial] Improve overall stability and performance.
+- [non-AppStore ver.] Update Sparkle from 2.10.1 to 2.11.0.
+- [dev] Update the build environment to Xcode 27.3.
+
+
+### Fixes
+
+- Fix several issues where part of the editor was hidden behind the toolbar when the navigation bar was hidden.
+- Fix an issue where a blank space remained above the status bar when opening a document in the vertical text orientation.
+- Fix an issue where the app could freeze or crash when VoiceOver or other accessibility apps read the content under the pointer in a huge document or, with “Link URLs in documents” enabled, in a document containing many URLs.
+- Fix an issue where tree-sitter-based syntax parsing could keep using the CPU after closing the document or changing the syntax.
+- Fix an issue where editing a syntax did not update the comment delimiters, completion words, and other editing behaviors in documents already using the syntax.
+- Fix an issue where the `InsertAfterSelection` option in UNIX scripts inserted the output before the selection instead of after it.
+- Address a possible crash when opening some documents.
+- Fix an issue where copying a long line from the Find All results in the Find window copied only part of the line.
+- [trivial] Fix an issue where the background of the line number view did not match the editor when the writing direction is right-to-left.
+
+
+### Known Issues
+
+- The text added in CotEditor 7.2.0 is not yet localized in Czech, Hindi, Korean, Polish, and Portuguese.
+
+
+
+7.2.1 (2026-12-10)
 --------------------------
 
 ### New Features

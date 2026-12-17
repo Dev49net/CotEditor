@@ -37,6 +37,7 @@ struct FindPanelResultView: View {
         
         var matches: [Match] = []
         var findString: String = ""
+        var sourceString: String?
         weak var target: NSTextView?
     }
     
@@ -62,7 +63,7 @@ struct FindPanelResultView: View {
                 .fontWeight(.medium)
                 .imageScale(.small)
                 .labelStyle(.iconOnly)
-                .help(.init("Close find result.", table: "TextFind", comment: "tooltip"))
+                .help(.init("Close the find results.", table: "TextFind", comment: "tooltip"))
                 
                 Text("Found \(self.model.matches.count) matches in “\(self.documentName ?? String(localized: .unknown)).”",
                      tableName: "TextFind", comment: "message in the Find All result view (“%2$@” is filename)")
@@ -94,7 +95,7 @@ struct FindPanelResultView: View {
             .font(.system(size: self.fontSize))
             .copyable(self.model.matches
                 .filter(with: self.selection)
-                .map(\.lineString))
+                .map { $0.lineContents(in: self.model.sourceString) })
             .onChange(of: self.selection) { _, newValue in
                 // remove selection of previous data
                 if newValue.count > 1 {
@@ -115,8 +116,8 @@ struct FindPanelResultView: View {
             }
             .contextMenu {
                 Menu(.init("Text Size", table: "MainMenu", comment: "noun; menu item")) {
-                    Button(.init("Bigger", table: "MainMenu", comment: "menu item"), systemImage: "textformat.size.larger", action: self.biggerFont)
-                    Button(.init("Smaller", table: "MainMenu", comment: "menu item"), systemImage: "textformat.size.smaller", action: self.smallerFont)
+                    Button(.init("Bigger", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.larger", action: self.biggerFont)
+                    Button(.init("Smaller", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.smaller", action: self.smallerFont)
                     Button(.init("Reset to Default", table: "MainMenu", comment: "verb; menu item"), systemImage: "textformat.size", action: self.resetFont)
                 }
             }
@@ -225,9 +226,9 @@ private extension FindAllMatch {
 #Preview {
     let model = FindPanelResultView.Model()
     model.matches = [
-        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12,
+        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12, lineContentsRange: NSRange(0..<17),
               lineString: "Clarus says moof!"),
-        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64,
+        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64, lineContentsRange: NSRange(0..<123),
               lineString: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
     ]
     model.findString = "Clarus"

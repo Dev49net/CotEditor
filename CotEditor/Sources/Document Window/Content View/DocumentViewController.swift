@@ -29,6 +29,7 @@ import Combine
 import SwiftUI
 import ControlUI
 import Defaults
+import EditorConfig
 import StringUtils
 import TextEditing
 
@@ -71,6 +72,7 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     
     private var editableObserver: Task<Void, Never>?
     private var observers: Set<AnyCancellable> = []
+    private var defaultsObservers: Set<DefaultsObservation> = []
     private var focusObserver: NotificationCenter.ObservationToken?
     private var textSelectionObservers: [ObjectIdentifier: NotificationCenter.ObservationToken] = [:]
     
@@ -126,8 +128,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         let themeName = ThemeManager.shared.userDefaultSettingName(inDarkMode: isDark)
         self.setTheme(name: themeName)
         
-        // detect indent style
+        // detect indent style unless EditorConfig files specify it
         if UserDefaults.standard[.detectsIndentStyle],
+           self.document.editorConfig?.indentStyle == nil,
            let indentStyle = self.document.textStorage.string.detectedIndentStyle
         {
             self.isAutoTabExpandEnabled = switch indentStyle {
@@ -157,23 +160,19 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
             self?.document.updateSelectedRanges(textView.selectedRanges.map(\.rangeValue))
         }
         
+        // observe user defaults
+        self.defaultsObservers = [
+            UserDefaults.standard.observe(.showInvisibles, initial: true) { [weak self] in self?.showsInvisibles = $0 },
+            UserDefaults.standard.observe(.showLineNumbers, initial: true) { [weak self] in self?.showsLineNumber = $0 },
+            UserDefaults.standard.observe(.wrapLines, initial: true) { [weak self] in self?.wrapsLines = $0 },
+            UserDefaults.standard.observe(.showPageGuide, initial: true) { [weak self] in self?.showsPageGuide = $0 },
+            UserDefaults.standard.observe(.showIndentGuides, initial: true) { [weak self] in self?.showsIndentGuides = $0 },
+            
+            UserDefaults.standard.observe(.theme) { [weak self] in self?.setTheme(name: $0) },
+        ]
+        
         // observe
         self.observers = [
-            // observe user defaults
-            UserDefaults.standard.publisher(for: .showInvisibles, initial: true)
-                .sink { [weak self] in self?.showsInvisibles = $0 },
-            UserDefaults.standard.publisher(for: .showLineNumbers, initial: true)
-                .sink { [weak self] in self?.showsLineNumber = $0 },
-            UserDefaults.standard.publisher(for: .wrapLines, initial: true)
-                .sink { [weak self] in self?.wrapsLines = $0 },
-            UserDefaults.standard.publisher(for: .showPageGuide, initial: true)
-                .sink { [weak self] in self?.showsPageGuide = $0 },
-            UserDefaults.standard.publisher(for: .showIndentGuides, initial: true)
-                .sink { [weak self] in self?.showsIndentGuides = $0 },
-            
-            // observe theme change
-            UserDefaults.standard.publisher(for: .theme, initial: false)
-                .sink { [weak self] in self?.setTheme(name: $0) },
             NotificationCenter.default.publisher(for: DidManagerUpdateSettingMessage<ThemeManager>.name, object: ThemeManager.shared)
                 .map { $0.userInfo!["change"] as! SettingChange }
                 .filter { [weak self] in $0.old == self?.themeName }
@@ -854,7 +853,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         
         // copy base textView states
         if let baseTextView {
-            textView.font = baseTextView.font
+            if textView.font != baseTextView.font {
+                textView.font = baseTextView.font
+            }
             textView.usesAntialias = baseTextView.usesAntialias
             textView.ligature = baseTextView.ligature
             textView.theme = baseTextView.theme

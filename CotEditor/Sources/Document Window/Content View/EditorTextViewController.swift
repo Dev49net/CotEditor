@@ -30,10 +30,13 @@ import SwiftUI
 import ControlUI
 import CharacterInfo
 import Defaults
+import EditorConfig
+import GitClient
 import Invisible
 import LineEnding
 import StringUtils
 import SyntaxFormat
+import SyntaxParsers
 import TextClipping
 import TextEditing
 import ValueRange
@@ -60,7 +63,17 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     @ViewLoading private var scrollView: BidiScrollView
     private weak var advancedCounterView: NSView?
     
+    private lazy var outlineRotor = NSAccessibilityCustomRotor(
+        label: String(localized: "Outline", table: "Document", comment: "noun; accessibility label"),
+        itemSearchDelegate: self
+    )
+    private lazy var gitChangeRotor = NSAccessibilityCustomRotor(
+        label: String(localized: "Git Changes", table: "Document", comment: "noun; accessibility label"),
+        itemSearchDelegate: self
+    )
+    
     private var documentObservers: [Task<Void, Never>] = []
+    private var defaultsObservers: Set<DefaultsObservation> = []
     private var observers: Set<AnyCancellable> = []
     
     
@@ -135,66 +148,89 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         super.viewDidLoad()
         
         let defaults = UserDefaults.standard
+        let mode = self.document.mode
+        let setting = ModeManager.shared.setting(for: mode)
         
         // -> Apply only when the indent options of the document's mode change, as `.modes` holds the settings of all modes.
-        var indentOptions = ModeManager.shared.setting(for: self.document.mode).indentOptions
+        var indentOptions = setting.indentOptions
+        
+        self.defaultsObservers = [
+            // apply user settings to the text view
+            defaults.observe(.lineHeight, initial: true) { [textView] in
+                textView.lineHeight = $0
+            },
+            defaults.observe(.tabWidth) { [textView, document] in
+                guard
+                    ModeManager.shared.setting(for: document.mode).indentOptions == nil,
+                    document.editorConfig?.indentWidth == nil
+                else { return }
+                textView.tabWidth = $0
+            },
+            
+            defaults.observe(.autoExpandTab) { [textView, document] in
+                guard
+                    ModeManager.shared.setting(for: document.mode).indentOptions == nil,
+                    document.editorConfig?.indentStyle == nil
+                else { return }
+                textView.isAutomaticTabExpansionEnabled = $0
+            },
+            defaults.observe([.modes]) { [textView, document] in
+                let options = ModeManager.shared.setting(for: document.mode).indentOptions
+                guard options != indentOptions else { return }
+                indentOptions = options
+                textView.applyIndentOptions(options, editorConfig: document.editorConfig)
+            },
+            defaults.observe(.autoIndent, initial: true) { [textView] in
+                textView.isAutomaticIndentEnabled = $0
+            },
+            defaults.observe(.trimsWhitespaceOnlyLines, initial: true) { [textView, document] in
+                textView.trimsWhitespaceOnlyLines = (document.editorConfig?.trimTrailingWhitespace == true) || $0
+            },
+            defaults.observe(.indentWithTabKey, initial: true) { [textView] in
+                textView.indentsWithTabKey = $0
+            },
+            defaults.observe(.autoTrimsTrailingWhitespace, initial: true) { [textView, document] in
+                textView.isAutomaticWhitespaceTrimmingEnabled = document.editorConfig?.trimTrailingWhitespace ?? $0
+            },
+            
+            defaults.observe(Invisible.allCases.map(\.visibilityDefaultKey).uniqued, initial: true) { [textView] in
+                textView.shownInvisibles = defaults.shownInvisible
+            },
+            defaults.observe(.enablesHangingIndent, initial: true) { [textView] in
+                textView.isHangingIndentEnabled = $0
+            },
+            defaults.observe(.hangingIndentWidth, initial: true) { [textView] in
+                textView.hangingIndentWidth = $0
+            },
+            
+            defaults.observe(.insertsCommentDelimitersAfterIndent, initial: true) { [textView] in
+                textView.commentsOutAfterIndent = $0
+            },
+            defaults.observe(.appendsCommentSpacer, initial: true) { [textView] in
+                textView.appendsCommentSpacer = $0
+            },
+            
+            defaults.observe(.pageGuideColumn, initial: true) { [textView, document] in
+                textView.pageGuideColumn = document.editorConfig?.maxLineLength ?? $0
+            },
+            defaults.observe(.overscrollRate, initial: true) { [textView] in
+                textView.overscrollRate = $0
+            },
+            defaults.observe(.highlightCurrentLine, initial: true) { [textView] in
+                textView.highlightsCurrentLines = $0
+            },
+            defaults.observe(.highlightBraces, initial: true) { [textView] in
+                textView.highlightsBraces = $0
+            },
+            defaults.observe(.highlightSelectionInstance, initial: true) { [textView] in
+                textView.highlightsSelectionInstance = $0
+            },
+            defaults.observe(.selectionInstanceHighlightDelay, initial: true) { [textView] in
+                textView.selectionInstanceHighlightDelay = $0
+            },
+        ]
         
         self.observers = [
-            // apply user settings to the text view
-            defaults.publisher(for: .lineHeight, initial: true)
-                .assign(to: \.lineHeight, on: self.textView),
-            defaults.publisher(for: .tabWidth, initial: true)
-                .filter { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions == nil }
-                .assign(to: \.tabWidth, on: self.textView),
-            
-            defaults.publisher(for: .autoExpandTab, initial: true)
-                .filter { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions == nil }
-                .assign(to: \.isAutomaticTabExpansionEnabled, on: self.textView),
-            defaults.publisher(for: .modes)
-                .map { [document] _ in ModeManager.shared.setting(for: document.mode).indentOptions }
-                .sink { [textView] options in
-                    guard options != indentOptions else { return }
-                    indentOptions = options
-                    textView.applyIndentOptions(options)
-                },
-            defaults.publisher(for: .autoIndent, initial: true)
-                .assign(to: \.isAutomaticIndentEnabled, on: self.textView),
-            defaults.publisher(for: .trimsWhitespaceOnlyLines, initial: true)
-                .assign(to: \.trimsWhitespaceOnlyLines, on: self.textView),
-            defaults.publisher(for: .indentWithTabKey, initial: true)
-                .assign(to: \.indentsWithTabKey, on: self.textView),
-            defaults.publisher(for: .autoTrimsTrailingWhitespace, initial: true)
-                .assign(to: \.isAutomaticWhitespaceTrimmingEnabled, on: self.textView),
-            
-            Publishers.MergeMany(Invisible.allCases.map(\.visibilityDefaultKey).uniqued.map { defaults.publisher(for: $0) })
-                .merge(with: Just(true))  // initial setting
-                .map { _ in defaults.shownInvisible }
-                .assign(to: \.shownInvisibles, on: self.textView),
-            defaults.publisher(for: .showIndentGuides, initial: true)
-                .assign(to: \.showsIndentGuides, on: self.textView),
-            defaults.publisher(for: .enablesHangingIndent, initial: true)
-                .assign(to: \.isHangingIndentEnabled, on: self.textView),
-            defaults.publisher(for: .hangingIndentWidth, initial: true)
-                .assign(to: \.hangingIndentWidth, on: self.textView),
-            
-            defaults.publisher(for: .insertsCommentDelimitersAfterIndent, initial: true)
-                .assign(to: \.commentsOutAfterIndent, on: self.textView),
-            defaults.publisher(for: .appendsCommentSpacer, initial: true)
-                .assign(to: \.appendsCommentSpacer, on: self.textView),
-            
-            defaults.publisher(for: .pageGuideColumn, initial: true)
-                .assign(to: \.pageGuideColumn, on: self.textView),
-            defaults.publisher(for: .overscrollRate, initial: true)
-                .assign(to: \.overscrollRate, on: self.textView),
-            defaults.publisher(for: .highlightCurrentLine, initial: true)
-                .assign(to: \.highlightsCurrentLines, on: self.textView),
-            defaults.publisher(for: .highlightBraces, initial: true)
-                .assign(to: \.highlightsBraces, on: self.textView),
-            defaults.publisher(for: .highlightSelectionInstance, initial: true)
-                .assign(to: \.highlightsSelectionInstance, on: self.textView),
-            defaults.publisher(for: .selectionInstanceHighlightDelay, initial: true)
-                .assign(to: \.selectionInstanceHighlightDelay, on: self.textView),
-            
             // observe text orientation for line number view
             self.textView.publisher(for: \.layoutOrientation, options: .initial)
                 .sink { [weak scrollView] orientation in
@@ -210,20 +246,22 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         ]
         
         // apply initial document settings immediately
-        let mode = self.document.mode
-        self.textView.applySyntax(self.document.syntaxController.syntax)
-        self.textView.lineEnding = self.document.lineEnding
-        self.textView.applyMode(ModeManager.shared.setting(for: mode))
+        let syntax = self.document.syntaxController.syntax
+        let lineEnding = self.document.lineEnding
+        let editorConfig = self.document.editorConfig
+        self.textView.applySyntax(syntax)
+        self.textView.lineEnding = lineEnding
+        self.textView.applyMode(setting, editorConfig: editorConfig)
         
         // observe document setting changes
         self.documentObservers = [
             Task { [textView, document] in
-                for await _ in Observations({ document.syntaxName }) {
-                    textView.applySyntax(document.syntaxController.syntax)
+                for await syntax in Observations({ document.syntaxController.syntax }).drop(while: { $0 == syntax }) {
+                    textView.applySyntax(syntax)
                 }
             },
             Task { [textView, document] in
-                for await lineEnding in Observations({ document.lineEnding }) {
+                for await lineEnding in Observations({ document.lineEnding }).drop(while: { $0 == lineEnding }) {
                     textView.lineEnding = lineEnding
                 }
             },
@@ -232,7 +270,40 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
                 for await modeName in Observations({ document.mode }).drop(while: { $0 == mode }) {
                     let setting = ModeManager.shared.setting(for: modeName)
                     indentOptions = setting.indentOptions
-                    textView.applyMode(setting)
+                    textView.applyMode(setting, editorConfig: document.editorConfig)
+                }
+            },
+            Task { [textView, document] in
+                var previous = editorConfig
+                for await editorConfig in Observations({ document.editorConfig }) {
+                    guard editorConfig != previous else { continue }
+                    
+                    // -> Keep per-document indentation choices for settings the EditorConfig change doesn't affect.
+                    textView.applyIndentOptions(ModeManager.shared.setting(for: document.mode).indentOptions,
+                                                editorConfig: editorConfig,
+                                                updatesStyle: editorConfig?.indentStyle != previous?.indentStyle,
+                                                updatesWidth: editorConfig?.indentWidth != previous?.indentWidth)
+                    textView.applyEditorConfig(editorConfig)
+                    previous = editorConfig
+                }
+            },
+            Task { [scrollView, document] in
+                for await changes in Observations({ document.gitChangeScanner.changes }) {
+                    (scrollView.verticalRulerView as? LineNumberView)?.lineChanges = changes
+                    (scrollView.horizontalRulerView as? LineNumberView)?.lineChanges = changes
+                }
+            },
+            Task { [textView, document, outlineRotor, gitChangeRotor] in
+                var hasOutline = false
+                for await (hasOutlineItems, hasChanges) in Observations({
+                    (document.syntaxController.outlineItems.map { $0.contains { !$0.isSeparator } },
+                     document.gitChangeScanner.changes?.isEmpty == false)
+                }) {
+                    // -> Keep the outline rotor while the outline is being parsed.
+                    hasOutline = hasOutlineItems ?? hasOutline
+                    
+                    // -> Rotors with nothing to list are hidden.
+                    textView.setAccessibilityCustomRotors((hasOutline ? [outlineRotor] : []) + (hasChanges ? [gitChangeRotor] : []))
                 }
             },
         ]
@@ -371,6 +442,20 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
     }
     
     
+    /// Moves the insertion point to the previous block of the lines changed from the Git repository.
+    @IBAction func jumpToPreviousGitChange(_ sender: Any?) {
+        
+        self.jumpToGitChange(forward: false)
+    }
+    
+    
+    /// Moves the insertion point to the next block of the lines changed from the Git repository.
+    @IBAction func jumpToNextGitChange(_ sender: Any?) {
+        
+        self.jumpToGitChange(forward: true)
+    }
+    
+    
     /// Shows the Unicode input view.
     @IBAction func showUnicodeInputPanel(_ sender: Any?) {
         
@@ -500,6 +585,135 @@ final class EditorTextViewController: NSViewController, NSServicesMenuRequestor,
         
         self.invalidateRestorableState()
     }
+    
+    
+    /// Moves the insertion point to the adjacent block of the lines changed from the Git repository, and announces the kind of the change to assistive apps.
+    ///
+    /// - Parameters:
+    ///   - forward: Whether to move to the next block; otherwise, to the previous one.
+    private func jumpToGitChange(forward: Bool) {
+        
+        guard let location = self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: forward) else { return }
+        
+        self.textView.select(range: NSRange(location: location, length: 0))
+        
+        guard let change = self.gitChangeBlock(at: location) else { return }
+        
+        AccessibilityNotification.Announcement(change.label).post()
+    }
+    
+    
+    /// Finds the block of the lines changed from the Git repository next to the one the given location is in.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last block.
+    ///   - forward: Whether to search after the location; otherwise, before it.
+    /// - Returns: The character index where the block starts, or `nil` if not found.
+    private func adjacentGitChangeLocation(from location: Int?, forward: Bool) -> Int? {
+        
+        guard let changes = self.document.gitChangeScanner.changes else { return nil }
+        
+        let scanner = self.document.lineEndingScanner
+        let line = location.map { scanner.lineNumber(at: $0) - 1 }
+        let lastLine = scanner.lineNumber(at: scanner.length) - 1
+        let changedLine = forward ? changes.nextChangedLine(after: line) : changes.previousChangedLine(before: line)
+        
+        // -> The lines removed at the end of the text have no line that follows them.
+        return changedLine
+            .map { min($0, lastLine) }
+            .flatMap { ($0 == line) ? nil : scanner.lineRange(for: $0 + 1)?.location }
+    }
+    
+    
+    /// Describes the block of the lines changed from the Git repository at the given location for assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index where the block starts.
+    /// - Returns: The text that tells the kind of the change, the 0-based indexes of the lines in the block, and their character range, or `nil` if no changes are available.
+    private func gitChangeBlock(at location: Int) -> (label: String, lines: Range<Int>, range: NSRange)? {
+        
+        guard let changes = self.document.gitChangeScanner.changes else { return nil }
+        
+        let scanner = self.document.lineEndingScanner
+        let line = scanner.lineNumber(at: location) - 1
+        let lineRange = scanner.lineRange(at: location)
+        
+        // -> Removed lines have no characters, so the line that follows them stands for them.
+        return if let lines = changes.changedLines.rangeView.first(where: { $0.contains(line) }) {
+            (String(localized: "GitLineChanges.changedLines.announcement",
+                    defaultValue: "\(lines.count) added or modified lines", table: "Document",
+                    comment: "announced by VoiceOver when jumping to the lines changed since the last commit"),
+             lines,
+             lineRange.union(scanner.lineRange(for: lines.upperBound) ?? lineRange))
+        } else {
+            (String(localized: "GitLineChanges.removedLines.announcement",
+                    defaultValue: "Removed lines", table: "Document",
+                    comment: "announced by VoiceOver when jumping to where lines were removed since the last commit"),
+             line..<(line + 1),
+             lineRange)
+        }
+    }
+    
+    
+    /// Finds the block of the lines changed from the Git repository next to the given location for the rotor of assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last block.
+    ///   - forward: Whether to search after the location; otherwise, before it.
+    ///   - filter: The text the label of the block should contain, or an empty string to accept any block.
+    /// - Returns: The label and the character range of the block, or `nil` if not found.
+    private func gitChangeRotorItem(from location: Int?, forward: Bool, filter: String) -> (label: String, range: NSRange)? {
+        
+        var location = location
+        while let found = self.adjacentGitChangeLocation(from: location, forward: forward),
+              let block = self.gitChangeBlock(at: found)
+        {
+            let lineLabel = (block.lines.count > 1)
+                ? String(localized: "GitLineChanges.rotorItem.lineRange.label",
+                         defaultValue: "Lines \(block.lines.lowerBound + 1) to \(block.lines.upperBound)", table: "Document",
+                         comment: "noun; %lld are line numbers")
+                : String(localized: "GitLineChanges.rotorItem.line.label",
+                         defaultValue: "Line \(block.lines.lowerBound + 1)", table: "Document",
+                         comment: "noun; %lld is line number")
+            let label = String(localized: "\(lineLabel): \(block.label)")
+            
+            if filter.isEmpty || label.localizedStandardContains(filter) {
+                return (label, block.range)
+            }
+            
+            location = found
+        }
+        
+        return nil
+    }
+    
+    
+    /// Finds the outline item next to the given location for the rotor of assistive apps.
+    ///
+    /// - Parameters:
+    ///   - location: The character index to search from, or `nil` to find the first or last item.
+    ///   - forward: Whether to search after the location; otherwise, before it.
+    ///   - filter: The text the label of the item should contain, or an empty string to accept any item.
+    /// - Returns: The label and the character range of the item, or `nil` if not found.
+    private func outlineRotorItem(from location: Int?, forward: Bool, filter: String) -> (label: String, range: NSRange)? {
+        
+        guard let items = self.document.syntaxController.outlineItems else { return nil }
+        
+        let scope = switch (location, forward) {
+            case (.none, _): items[...]
+            case (.some(let location), true): items[items.partitioningIndex(where: { $0.range.location > location })...]
+            case (.some(let location), false): items[..<items.partitioningIndex(where: { $0.range.location >= location })]
+        }
+        let length = self.document.lineEndingScanner.length
+        // -> The outline can be outdated until it is parsed again after editing.
+        let candidates = scope.lazy
+            .filter { !$0.isSeparator && $0.range.upperBound <= length }
+            .filter { filter.isEmpty || $0.title.localizedStandardContains(filter) }
+        
+        guard let item = forward ? candidates.first : candidates.last else { return nil }
+        
+        return (item.title, item.range)
+    }
 }
 
 
@@ -519,12 +733,49 @@ extension EditorTextViewController: NSUserInterfaceValidations {
             case #selector(showSelectionInfo):
                 return self.textView.selectsSingleCharacter
                 
+            case #selector(jumpToPreviousGitChange):
+                return self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: false) != nil
+                
+            case #selector(jumpToNextGitChange):
+                return self.adjacentGitChangeLocation(from: self.textView.selectedRange.location, forward: true) != nil
+                
             case nil:
                 return false
                 
             default:
                 return true
         }
+    }
+}
+
+
+extension EditorTextViewController: @MainActor NSAccessibilityCustomRotorItemSearchDelegate {
+    
+    func rotor(_ rotor: NSAccessibilityCustomRotor, resultFor searchParameters: NSAccessibilityCustomRotor.SearchParameters) -> NSAccessibilityCustomRotor.ItemResult? {
+        
+        let forward = (searchParameters.searchDirection == .next)
+        let filter = searchParameters.filterString
+        let length = self.document.lineEndingScanner.length
+        // -> The search starts from an end of the text when no item is given.
+        let location = searchParameters.currentItem
+            .map(\.targetRange.location)
+            .flatMap { ($0 == NSNotFound) ? nil : min($0, length) }
+        
+        let item: (label: String, range: NSRange)? = switch rotor {
+            case self.outlineRotor:
+                self.outlineRotorItem(from: location, forward: forward, filter: filter)
+            case self.gitChangeRotor:
+                self.gitChangeRotorItem(from: location, forward: forward, filter: filter)
+            default:
+                nil
+        }
+        
+        guard let item else { return nil }
+        
+        let result = NSAccessibilityCustomRotor.ItemResult(targetElement: self.textView)
+        result.targetRange = item.range
+        result.customLabel = item.label
+        return result
     }
 }
 
@@ -610,12 +861,13 @@ private extension EditorTextView {
     
     /// Updates the settings for the given mode.
     ///
-    /// - Parameter mode: The mode options to apply.
-    func applyMode(_ mode: ModeOptions) {
+    /// - Parameters:
+    ///   - mode: The mode options to apply.
+    ///   - editorConfig: The settings in EditorConfig files that take precedence over the mode.
+    func applyMode(_ mode: ModeOptions, editorConfig: EditorConfig?) {
         
+        self.applyIndentOptions(mode.indentOptions, editorConfig: editorConfig)
         self.setFont(type: mode.fontType)
-        
-        self.applyIndentOptions(mode.indentOptions)
         
         self.smartInsertDeleteEnabled = mode.smartInsertDelete
         self.isAutomaticDashSubstitutionEnabled = mode.automaticDashSubstitution
@@ -635,16 +887,38 @@ private extension EditorTextView {
     
     /// Applies the given indentation settings, falling back to the default settings.
     ///
-    /// - Parameter options: The indentation settings to apply.
-    func applyIndentOptions(_ options: ModeOptions.IndentOptions?) {
+    /// - Parameters:
+    ///   - options: The indentation settings to apply.
+    ///   - editorConfig: The settings in EditorConfig files that take precedence over the options.
+    ///   - updatesStyle: Whether to update the indentation style.
+    ///   - updatesWidth: Whether to update the indentation width.
+    func applyIndentOptions(_ options: ModeOptions.IndentOptions?, editorConfig: EditorConfig?, updatesStyle: Bool = true, updatesWidth: Bool = true) {
         
-        if let options {
-            self.isAutomaticTabExpansionEnabled = options.expandsTab
-            self.tabWidth = options.width
-        } else {
-            self.isAutomaticTabExpansionEnabled = UserDefaults.standard[.autoExpandTab]
-            self.tabWidth = UserDefaults.standard[.tabWidth]
+        if updatesStyle {
+            self.isAutomaticTabExpansionEnabled = editorConfig?.indentStyle.map { $0 == .space }
+                ?? options?.expandsTab
+                ?? UserDefaults.standard[.autoExpandTab]
         }
+        
+        if updatesWidth {
+            self.tabWidth = editorConfig?.indentWidth
+                ?? options?.width
+                ?? UserDefaults.standard[.tabWidth]
+        }
+    }
+    
+    
+    /// Applies the settings in EditorConfig files other than the indentation, falling back to the default settings.
+    ///
+    /// - Parameters:
+    ///   - editorConfig: The settings in EditorConfig files to apply.
+    func applyEditorConfig(_ editorConfig: EditorConfig?) {
+        
+        let defaults = UserDefaults.standard
+        
+        self.isAutomaticWhitespaceTrimmingEnabled = editorConfig?.trimTrailingWhitespace ?? defaults[.autoTrimsTrailingWhitespace]
+        self.trimsWhitespaceOnlyLines = (editorConfig?.trimTrailingWhitespace == true) || defaults[.trimsWhitespaceOnlyLines]
+        self.pageGuideColumn = editorConfig?.maxLineLength ?? defaults[.pageGuideColumn]
     }
 }
 

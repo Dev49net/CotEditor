@@ -763,7 +763,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille de police"
+            "value" : "Taille de la police"
           }
         },
         "hi" : {
@@ -1887,7 +1887,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laatst bewerkte datum"
+            "value" : "Bewerkingsdatum"
           }
         },
         "pl" : {

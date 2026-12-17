@@ -411,6 +411,30 @@ import Testing
     }
     
     
+    @Test func findAllLineContents() async {
+        
+        let longLine = String(repeating: "-", count: 2000) + "HIT" + String(repeating: "-", count: 2000)
+        let textView = TestTextView(string: "HIT HIT\nHIT HIT\n" + longLine)
+        textView.setSelectedRange(NSRange(0..<(textView.string as NSString).length))
+        
+        let finder = TextFinder()
+        finder.client = textView
+        let settings = finder.settings
+        let originalFindString = settings.findString
+        let originalUsesRegularExpression = settings.usesRegularExpression
+        defer {
+            settings.findString = originalFindString
+            settings.usesRegularExpression = originalUsesRegularExpression
+        }
+        settings.findString = "HIT"
+        settings.usesRegularExpression = false
+        
+        let result = await self.findAll(with: finder)
+        
+        #expect(result.matches.map { $0.lineContents(in: result.sourceString) } == ["HIT HIT", "HIT HIT", "HIT HIT", "HIT HIT", longLine])
+    }
+    
+    
     @Test func selectAllUsesFindMatchesCache() async throws {
         
         do {
@@ -597,6 +621,46 @@ import Testing
     }
     
     
+    /// Keeps the replacement in the document's undo history when the originating split editor closes.
+    ///
+    /// - Throws: A replacement error or a missing layout manager.
+    @Test(.timeLimit(.minutes(1)))
+    func undoLargeReplacementAfterClosingSplit() async throws {
+        
+        let padding = String(repeating: String(repeating: "a", count: 99) + "\n", count: 50_000)
+        let string = "before\r" + padding
+        let document = TextDocument()
+        document.textStorage.replaceCharacters(in: NSRange(), with: string)
+        let controller = EditorTextViewController(document: document)
+        defer { withExtendedLifetime(controller) { } }
+        let textView = EditorTextView(textStorage: document.textStorage, lineEndingScanner: document.lineEndingScanner)
+        textView.delegate = controller
+        let split = EditorTextView(textStorage: document.textStorage, lineEndingScanner: document.lineEndingScanner)
+        split.delegate = controller
+        #expect(split.isLargeDocument)
+        
+        let undoManager = UndoManager()
+        undoManager.groupsByEvent = false
+        document.undoManager = undoManager
+        
+        let definition = MultipleReplace(replacements: [
+            .init(findString: "before", replacementString: "after"),
+        ])
+        undoManager.beginUndoGrouping()
+        try await split.replaceAll(definition, inSelection: false)
+        undoManager.endUndoGrouping()
+        #expect(split.allowsUndo)
+        
+        undoManager.removeAllActions(withTarget: split)
+        document.textStorage.removeLayoutManager(try #require(split.layoutManager))
+        
+        undoManager.undo()
+        #expect(textView.string == string)
+        undoManager.redo()
+        #expect(textView.string == "after\r" + padding)
+    }
+    
+    
     // MARK: Private Methods
     
     /// Closes Find All results and waits for the collapse animation to finish.
@@ -617,6 +681,25 @@ import Testing
             } completionHandler: {
                 continuation.resume()
             }
+        }
+    }
+    
+    
+    /// Performs Find All and waits for its typed find-all message.
+    ///
+    /// - Parameters:
+    ///   - finder: The text finder that performs the action.
+    /// - Returns: The matches and the searched string sent from the finder.
+    private func findAll(with finder: TextFinder) async -> (matches: [FindAllMatch], sourceString: String?) {
+        
+        await withCheckedContinuation { continuation in
+            var observer: NotificationCenter.ObservationToken?
+            observer = NotificationCenter.default.addObserver(of: finder, for: TextFinder.DidFindAllMessage.self) { message in
+                observer.map(NotificationCenter.default.removeObserver)
+                continuation.resume(returning: (message.matches, message.sourceString))
+            }
+            
+            finder.performAction(.findAll)
         }
     }
     

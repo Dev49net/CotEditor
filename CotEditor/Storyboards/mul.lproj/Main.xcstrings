@@ -2468,7 +2468,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon snelle taken"
+            "value" : "Toon snelle taken…"
           }
         },
         "pl" : {
@@ -2972,7 +2972,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet aanhalingstekens recht"
+            "value" : "Maak aanhalingstekens recht"
           }
         },
         "pl" : {
@@ -3542,7 +3542,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snippet hinzufügen"
+            "value" : "Snippet einfügen"
           }
         },
         "en" : {
@@ -11126,7 +11126,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indenter à droite"
+            "value" : "Décaler à droite"
           }
         },
         "hi" : {
@@ -11162,7 +11162,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats rechts"
+            "value" : "Verschuif naar rechts"
           }
         },
         "pl" : {
@@ -11252,7 +11252,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indenter à gauche"
+            "value" : "Décaler à gauche"
           }
         },
         "hi" : {
@@ -11288,7 +11288,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats links"
+            "value" : "Verschuif naar links"
           }
         },
         "pl" : {
@@ -11372,7 +11372,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restablecer el análisis de sintaxis"
+            "value" : "Restablecer el análisis sintáctico"
           }
         },
         "fr" : {
@@ -11606,7 +11606,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokument-Informationen"
+            "value" : "Dokumentinformationen"
           }
         },
         "en" : {
@@ -11792,7 +11792,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaardwaarden"
+            "value" : "Herstel standaardinstelling"
           }
         },
         "pl" : {
@@ -12128,7 +12128,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir texto alfanumérico al ancho máximo"
+            "value" : "Convertir texto alfanumérico al ancho completo"
           }
         },
         "fr" : {
@@ -13178,7 +13178,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AppleScript-bibliotheek"
+            "value" : "AppleScript-woordenboek"
           }
         },
         "pl" : {
@@ -13358,7 +13358,7 @@
       }
     },
     "633.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Yen Mark\"; ObjectID = \"633\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Yen Sign\"; ObjectID = \"633\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -13376,13 +13376,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Insert Yen Mark"
+            "value" : "Insert Yen Sign"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insert Yen Mark"
+            "value" : "Insert Yen Sign"
           }
         },
         "es" : {
@@ -13430,7 +13430,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voer Yen-markering in"
+            "value" : "Voeg yenteken in"
           }
         },
         "pl" : {
@@ -13520,7 +13520,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éditer le code couleur…"
+            "value" : "Modifier le code couleur…"
           }
         },
         "hi" : {
@@ -13556,7 +13556,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk kleurcode…"
+            "value" : "Wijzig kleurcode…"
           }
         },
         "pl" : {
@@ -13766,7 +13766,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avisos"
+            "value" : "Advertencias"
           }
         },
         "fr" : {
@@ -14438,7 +14438,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits bewerker"
+            "value" : "Splits editor"
           }
         },
         "pl" : {
@@ -14564,7 +14564,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus op volgende bewerker"
+            "value" : "Focus op volgende editor"
           }
         },
         "pl" : {
@@ -14690,7 +14690,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Focus op vorige bewerker"
+            "value" : "Focus op vorige editor"
           }
         },
         "pl" : {
@@ -14816,7 +14816,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sluit gesplitste bewerker"
+            "value" : "Sluit gesplitste editor"
           }
         },
         "pl" : {
@@ -16004,7 +16004,7 @@
       }
     },
     "caZ-qh-5JE.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Keep on Top\"; ObjectID = \"caZ-qh-5JE\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Keep on Top\"; ObjectID = \"caZ-qh-5JE\"; Note = \"refer to Apple’s translation in Notes.app\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -16076,7 +16076,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houd boven"
+            "value" : "Houd bovenaan"
           }
         },
         "pl" : {
@@ -16394,7 +16394,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eckige Klammern"
+            "value" : "Eckigen Klammern"
           }
         },
         "en" : {
@@ -16759,6 +16759,102 @@
         }
       }
     },
+    "cyz-6S-uQy.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Previous Git Change\"; ObjectID = \"cyz-6S-uQy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur vorherigen Git-Änderung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Jump to Previous Git Change"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jump to Previous Git Change"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ir al cambio de Git anterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aller à la modification Git précédente"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugrás az előző Git-módosításra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla modifica Git precedente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前のGitの変更箇所へジャンプ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ga naar vorige Git-wijziging"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к предыдущему изменению в Git"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki Git Değişikliğine Git"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти до попередньої зміни в Git"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到上一处Git更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳至上一個Git變更"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳去上個Git變更"
+          }
+        }
+      }
+    },
     "DCW-Ij-540.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"What’s New in CotEditor\"; ObjectID = \"DCW-Ij-540\";",
       "extractionState" : "extracted_with_value",
@@ -16790,7 +16886,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novedades en CotEditor"
+            "value" : "Novedades de CotEditor"
           }
         },
         "fr" : {
@@ -17168,7 +17264,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir al ancho máximo"
+            "value" : "Convertir al ancho completo"
           }
         },
         "fr" : {
@@ -17276,7 +17372,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snippet hinzufügen"
+            "value" : "Snippet einfügen"
           }
         },
         "en" : {
@@ -18050,7 +18146,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comentario en línea"
+            "value" : "Comentario de línea"
           }
         },
         "fr" : {
@@ -18141,6 +18237,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "內文註解"
+          }
+        }
+      }
+    },
+    "fQO-D3-JGj.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Jump to Next Git Change\"; ObjectID = \"fQO-D3-JGj\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur nächsten Git-Änderung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Jump to Next Git Change"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jump to Next Git Change"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ir al cambio de Git siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aller à la modification Git suivante"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugrás a következő Git-módosításra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla modifica Git successiva"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のGitの変更箇所へジャンプ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ga naar volgende Git-wijziging"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к следующему изменению в Git"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki Git Değişikliğine Git"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти до наступної зміни в Git"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到下一处Git更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳至下一個Git變更"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳去下個Git變更"
           }
         }
       }
@@ -18398,7 +18590,7 @@
       }
     },
     "g34-YV-E6o.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"CotEditor Web Site\"; ObjectID = \"g34-YV-E6o\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"CotEditor Website\"; ObjectID = \"g34-YV-E6o\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18410,13 +18602,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor-Webseite"
+            "value" : "CotEditor-Website"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CotEditor Web Site"
+            "value" : "CotEditor Website"
           }
         },
         "en-GB" : {
@@ -18458,7 +18650,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor ウェブサイト"
+            "value" : "CotEditorウェブサイト"
           }
         },
         "ko" : {
@@ -20360,7 +20552,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer ingesloten symbolen"
+            "value" : "Selecteer omvattende symbolen"
           }
         },
         "pl" : {
@@ -22376,7 +22568,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schakel commentaar in of uit"
+            "value" : "Schakel opmerking in of uit"
           }
         },
         "pl" : {
@@ -22970,7 +23162,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dupliquer les lignes"
+            "value" : "Dupliquer la ligne"
           }
         },
         "hi" : {
@@ -24356,7 +24548,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éditer les snippets…"
+            "value" : "Modifier les snippets…"
           }
         },
         "hi" : {
@@ -24392,7 +24584,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk knipsels…"
+            "value" : "Wijzig knipsels…"
           }
         },
         "pl" : {
@@ -26624,7 +26816,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer les lignes"
+            "value" : "Supprimer la ligne"
           }
         },
         "hi" : {
@@ -27380,7 +27572,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guillemets intelligents"
+            "value" : "Guillemets courbes"
           }
         },
         "hi" : {
@@ -28298,7 +28490,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers verticaal"
+            "value" : "Stapel editors verticaal"
           }
         },
         "pl" : {
@@ -28347,6 +28539,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "垂直疊放編輯器"
+          }
+        }
+      }
+    },
+    "uD0-C8-9Qq.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Insert Sequential Numbers…\"; ObjectID = \"uD0-C8-9Qq\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortlaufende Nummern einfügen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Insert Sequential Numbers…"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert Sequential Numbers…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Insertar números consecutivos…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Insérer des numéros consécutifs…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Számozás beszúrása…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci sequenza di numeri…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連番を挿入…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voeg volgnummers in…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить порядковые номера…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardışık Numaralar Ekle…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити послідовні номери…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入连续编号…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入連續編號⋯"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插入連續編號⋯"
           }
         }
       }
@@ -28946,7 +29234,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обозреватель файлов"
+            "value" : "Браузер файлов"
           }
         },
         "tr" : {

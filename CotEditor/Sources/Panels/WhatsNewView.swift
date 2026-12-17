@@ -28,76 +28,76 @@ import SemanticVersioning
 
 struct WhatsNewView: View {
     
+    var releases: [FeatureRelease]
+    
     @Environment(\.dismiss) private var dismiss
     
     @Namespace private var namespace
     
-    @State private var prerelease: Version.Prerelease?
+    @State private var selection: FeatureRelease.ID?
+    
+    private var current: FeatureRelease.ID?  { self.selection ?? self.releases.first?.id }
     
     
     var body: some View {
         
-        VStack {
-            VStack(alignment: .leading, spacing: 20) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("What’s New in CotEditor \(NewFeature.version, format: .version(part: .minor))", tableName: "WhatsNew", comment: "%@ is version number")
-                        .fontWeight(.bold)
-                        .accessibilityHeading(.h1)
-                    
-                    if let prerelease = self.prerelease {
-                        Text(prerelease.label)
-                            .font(.system(size: 16, weight: .medium, design: .rounded))
-                            .kerning(0.5)
-                            .padding(.vertical, 1)
-                            .padding(.horizontal, 5)
-                            .overlay(RoundedRectangle(cornerRadius: 5).stroke())
-                            .foregroundStyle(.tint)
+        VStack(spacing: 0) {
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(self.releases) { release in
+                        ReleaseView(release: release)
+                            .padding(.top, 30)
+                            .padding(.horizontal, 35)
+                            .padding(.bottom, 60)
+                            .scenePadding(.horizontal)
+                            .containerRelativeFrame(.horizontal)
+                            // avoid unhiding the decorative images on the current page
+                            .accessibilityHidden(true, isEnabled: release.id != self.current)
                     }
                 }
-                .font(.system(size: 18))
-                .padding(.vertical, 8)
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $selection)
+            .scrollIndicators(.never)
+            .accessibilityScrollAction { edge in
+                // scrolling to the next page passes `.leading`, the edge the content moves toward
+                let offset = switch edge {
+                    case .leading: 1
+                    case .trailing: -1
+                    default: 0
+                }
                 
-                ForEach(NewFeature.allCases, id: \.self) { feature in
-                    HStack(alignment: .top, spacing: 20) {
-                        feature.image
-                            .font(.system(size: 28))
-                            .foregroundStyle(.tint)
-                            .symbolColorRenderingMode(.gradient)
-                            .frame(width: 40, alignment: .center)
-                            .accessibilityHidden(true)
-                            .padding(.top, 8)
-                        
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(feature.label)
-                                .font(.system(size: 14, weight: .semibold))
-                                .accessibilityHeading(.h2)
-                            
-                            HStack(alignment: .bottom) {
-                                Text(feature.description)
-                                    .font(.body)
-                                    .lineSpacing(1.2)
-                                    .foregroundStyle(.secondary)
-                                
-                                if let anchor = feature.helpAnchor {
-                                    Spacer(minLength: 0)
-                                    HelpLink(anchor: anchor)
-                                        .controlSize(.small)
-                                }
-                            }
-                            
-                            feature.supplementalView
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
+                guard offset != 0, let release = self.release(offset: offset) else { return }
+                
+                self.selection = release.id
+            }
+            .overlay(alignment: .leading) {
+                if let release = self.release(offset: -1) {
+                    Button(.init("Previous", table: "WhatsNew", comment: "button"), systemImage: "chevron.compact.backward") {
+                        self.selection = release.id
                     }
+                    .buttonStyle(PageButtonStyle())
+                    .keyboardShortcut(.leftArrow, modifiers: [])
+                    .padding(.horizontal, 14)
                 }
             }
-            .padding(30)
+            .overlay(alignment: .trailing) {
+                if let release = self.release(offset: 1) {
+                    Button(.init("Next", table: "WhatsNew", comment: "button"), systemImage: "chevron.compact.forward") {
+                        self.selection = release.id
+                    }
+                    .buttonStyle(PageButtonStyle())
+                    .keyboardShortcut(.rightArrow, modifiers: [])
+                    .padding(.horizontal, 14)
+                }
+            }
             
             HStack {
                 Button {
                     NSHelpManager.shared.openHelpAnchor("releasenotes", inBook: Bundle.main.helpBookName)
                 } label: {
-                    Text("Release Notes", tableName: "WhatsNew")
+                    Text("Release Notes", tableName: "WhatsNew", comment: "noun; button")
                         .frame(minWidth: 110)
                 }
                 .glassEffect()
@@ -114,15 +114,12 @@ struct WhatsNewView: View {
                 .glassEffect()
             }
             .controlSize(.extraLarge)
+            .scenePadding(.horizontal)
         }
-        .onAppear {
-            if let version = Bundle.main.version, version < NewFeature.version {
-                self.prerelease = version.prerelease
-            }
-        }
+        .animation(.default, value: self.selection)
         .focusScope(self.namespace)
-        .scenePadding()
-        .frame(width: 460)
+        .scenePadding(.vertical)
+        .frame(width: 470)
         .background {
             Image(systemName: "gearshape.2")
                 .font(.system(size: 750, weight: .ultraLight))
@@ -130,6 +127,114 @@ struct WhatsNewView: View {
                 .opacity(0.025)
                 .background()
                 .accessibilityHidden(true)
+        }
+    }
+    
+    
+    /// Returns the release at the given distance from the current page.
+    ///
+    /// - Parameters:
+    ///   - offset: The number of pages from the current page. A negative value goes backward.
+    /// - Returns: A release, or `nil` if no page exists there.
+    private func release(offset: Int) -> FeatureRelease? {
+        
+        guard let index = self.releases.firstIndex(where: { $0.id == self.current }) else { return nil }
+        
+        return self.releases[safe: index + offset]
+    }
+}
+
+
+private struct ReleaseView: View {
+    
+    var release: FeatureRelease
+    
+    
+    var body: some View {
+        
+        VStack(alignment: .leading, spacing: 20) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("What’s New in CotEditor \(self.release.version, format: .version(part: .minor))", tableName: "WhatsNew", comment: "%@ is version number")
+                    .fontWeight(.bold)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(.h1)
+                
+                if let version = Bundle.main.version, version < self.release.version, let prerelease = version.prerelease {
+                    Text(prerelease.label)
+                        .font(.system(size: 16, weight: .medium, design: .rounded))
+                        .kerning(0.5)
+                        .padding(.vertical, 1)
+                        .padding(.horizontal, 5)
+                        .overlay(RoundedRectangle(cornerRadius: 5).stroke())
+                        .foregroundStyle(.tint)
+                }
+            }
+            .font(.system(size: 18))
+            .padding(.vertical, 8)
+            
+            ForEach(self.release.features, id: \.self) { feature in
+                HStack(alignment: .top, spacing: 20) {
+                    feature.image
+                        .symbolRenderingMode(.hierarchical)
+                        .font(.system(size: 28))
+                        .foregroundStyle(.tint)
+                        .symbolColorRenderingMode(.gradient)
+                        .frame(width: 32, alignment: .center)
+                        .accessibilityHidden(true)
+                        .padding(.top, 8)
+                    
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(feature.label)
+                            .font(.system(size: 13, weight: .semibold))
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityHeading(.h2)
+                        
+                        HStack(alignment: .bottom) {
+                            Text(feature.description)
+                                .font(.body)
+                                .lineSpacing(1.1)
+                                .foregroundStyle(.secondary)
+                            
+                            if let anchor = feature.helpAnchor {
+                                Spacer(minLength: 0)
+                                HelpLink(anchor: anchor)
+                                    .controlSize(.small)
+                            }
+                        }
+                        
+                        feature.supplementalView
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+
+private struct PageButtonStyle: ButtonStyle {
+    
+    func makeBody(configuration: Configuration) -> some View {
+        
+        configuration.label
+            .font(.system(size: 22))
+            .foregroundStyle(.secondary)
+            .frame(width: 16, height: 60)
+            .background(configuration.isPressed ? .quaternary : .quinary, in: .rect(cornerRadius: 6))
+            .contentShape(.rect(cornerRadius: 6))
+            .labelStyle(.iconOnly)
+    }
+}
+
+
+private extension NewFeature {
+    
+    @MainActor @ContentBuilder var supplementalView: some View {
+        
+        switch self {
+            default:
+                EmptyView()
         }
     }
 }
@@ -153,95 +258,8 @@ private extension Version.Prerelease {
 }
 
 
-enum NewFeature: CaseIterable {
-    
-    static let version = Version(7, 2, 0)
-    static let buildNumber = 860
-    
-    case remoteEditing
-    case copySettingsIniCloud
-    case textKeyBinding
-}
-
-
-private extension NewFeature {
-    
-    var image: Image {
-        
-        switch self {
-            case .remoteEditing:
-                Image(systemName: "server.rack")
-            case .copySettingsIniCloud:
-                Image(systemName: "icloud.and.arrow.up")
-            case .textKeyBinding:
-                Image(systemName: "keyboard")
-        }
-    }
-    
-    
-    var label: LocalizedStringResource {
-        
-        switch self {
-            case .remoteEditing:
-                .init("NewFeature.remoteEditing.label",
-                      defaultValue: "Edit remote files right on your Mac",
-                      table: "WhatsNew")
-            case .copySettingsIniCloud:
-                .init("NewFeature.copySettingsIniCloud.label",
-                      defaultValue: "Your settings, one import away",
-                      table: "WhatsNew")
-            case .textKeyBinding:
-                .init("NewFeature.textKeyBinding.label",
-                      defaultValue: "Your keys, your rules",
-                      table: "WhatsNew")
-        }
-    }
-    
-    
-    var description: LocalizedStringResource {
-        
-        switch self {
-            case .remoteEditing:
-                .init("NewFeature.remoteEditing.description",
-                      defaultValue: "Open files on a remote computer using `rmate` over SSH, and save your changes straight back.",
-                      table: "WhatsNew")
-            case .copySettingsIniCloud:
-                .init("NewFeature.copySettingsIniCloud.description",
-                      defaultValue: "Keep an up-to-date copy of your settings in iCloud to import on your other Macs anytime.",
-                      table: "WhatsNew")
-            case .textKeyBinding:
-                .init("NewFeature.textKeyBinding.description",
-                      defaultValue: "Customize shortcuts for moving the insertion point, selecting, and deleting text, so your fingers feel right at home.",
-                      table: "WhatsNew")
-        }
-    }
-    
-    
-    var helpAnchor: String? {
-        
-        switch self {
-            case .remoteEditing:
-                "howto_edit_remote"
-            case .copySettingsIniCloud:
-                "howto_store_settings_in_icloud"
-            default:
-                nil
-        }
-    }
-    
-    
-    @MainActor @ContentBuilder var supplementalView: some View {
-        
-        switch self {
-            default:
-                EmptyView()
-        }
-    }
-}
-
-
 // MARK: - Preview
 
 #Preview {
-    WhatsNewView()
+    WhatsNewView(releases: FeatureRelease.all)
 }

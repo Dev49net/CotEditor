@@ -81,7 +81,7 @@ private struct CommandSnippetsView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by a command in the menu or by keyboard shortcut:", tableName: "SnippetsSettings")
+            Text("Text to insert with a menu command or keyboard shortcut:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -117,6 +117,13 @@ private struct CommandSnippetsView: View {
                     }
                 }
             }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
+                    }
+                }
+            }
             .onChange(of: self.selection, initial: true) { _, newValue in
                 self.format = if newValue.count == 1, let id = newValue.first {
                     self.items[id: id]?.format
@@ -142,6 +149,7 @@ private struct CommandSnippetsView: View {
                     Text(error.localizedDescription)
                         .foregroundStyle(.red)
                         .controlSize(.small)
+                        .accessibilityLabel(Text(error.accessibilityDescription))
                 }
             }
             .padding(.bottom)
@@ -179,7 +187,7 @@ private struct FileDropView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by dropping files to the editor:", tableName: "SnippetsSettings")
+            Text("Text to insert when files are dropped onto the editor:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -190,7 +198,7 @@ private struct FileDropView: View {
                 
                 TableColumn(.init("Extensions", table: "SnippetsSettings", comment: "table column header")) { $item in
                     TextField(value: $item.extensions, format: .csv(omittingEmptyItems: true), prompt: Text("All", tableName: "SnippetsSettings"), label: EmptyView.init)
-                        .help(.init("File extensions of dropped file (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
+                        .help(.init("File extensions of dropped files (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
                 }
                 
                 TableColumn(.init("Description", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -206,6 +214,13 @@ private struct FileDropView: View {
                     
                     withAnimation {
                         self.items.move(fromOffsets: IndexSet(indexes), toOffset: index)
+                    }
+                }
+            }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
                     }
                 }
             }

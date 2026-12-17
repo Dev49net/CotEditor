@@ -12,7 +12,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ziehe die Codierungen, um die Reihenfolge zu ändern:"
+            "value" : "Codierungen ziehen, um die Reihenfolge zu ändern:"
           }
         },
         "en-GB" : {
@@ -131,31 +131,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die als Standard festgelegte Codierung kann nicht entfernt werden."
+            "value" : "Die Standardcodierung kann nicht entfernt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The encoding set as default can’t be removed."
+            "value" : "The default encoding can’t be removed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The encoding set as default can’t be removed."
+            "value" : "The default encoding can’t be removed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La codificación establecida por defecto no puede eliminarse."
+            "value" : "La codificación por omisión no puede eliminarse."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’encodage défini par défaut ne peut pas être supprimé."
+            "value" : "L’encodage par défaut ne peut pas être supprimé."
           }
         },
         "hi" : {
@@ -179,7 +179,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デフォルトに設定されているエンコーディングは削除できません。"
+            "value" : "デフォルトのエンコーディングは削除できません。"
           }
         },
         "ko" : {
@@ -191,7 +191,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De standaard ingestelde codering kan niet worden verwijderd."
+            "value" : "De standaardcodering kan niet worden verwijderd."
           }
         },
         "pl" : {
@@ -382,7 +382,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separator"
+            "value" : "Trennlinie"
           }
         },
         "en-GB" : {
@@ -631,7 +631,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los elementos situados más arriba tienen prioridad."
+            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los ítems situados más arriba tienen prioridad."
           }
         },
         "fr" : {
@@ -661,7 +661,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この順序はエンコーディングメニューとエンコーディング判別で使われます。判別ではこのリストにあるエンコーディングだけが考慮され、リストの上位にある項目ほど優先されます。"
+            "value" : "この順序は“エンコーディング”メニューとエンコーディング判別で使われます。判別ではこのリストにあるエンコーディングだけが考慮され、リストの上位にある項目ほど優先されます。"
           }
         },
         "ko" : {

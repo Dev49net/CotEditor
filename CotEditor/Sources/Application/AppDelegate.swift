@@ -322,24 +322,12 @@ extension Logger {
     
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         
-        assert(Thread.isMainThread)
-        
         let urls = filenames.map { URL(filePath: $0) }
         let isAutomaticTabbing = (DocumentWindow.userTabbingPreference == .inFullScreen) && (urls.count > 1)
         
         Task {
             var remainingURLs = urls[...]
             var reply: NSApplication.DelegateReply = .failure
-            
-            @MainActor func handleOpeningError(_ error: any Error) {
-                
-                if (error as? CocoaError)?.code == .userCancelled {
-                    reply = (reply == .failure) ? .cancel : reply
-                } else {
-                    // ask user for opening file
-                    NSApp.presentError(error)
-                }
-            }
             
             if isAutomaticTabbing {
                 // open the first new window before forcing the rest into tabs
@@ -349,35 +337,43 @@ extension Logger {
                         reply = .success
                         
                         if !documentWasAlreadyOpen {
-                            DocumentWindow.tabbingPreference = .always
                             break
                         }
+                    } catch CocoaError.userCancelled {
+                        if reply == .failure {
+                            reply = .cancel
+                        }
                     } catch {
-                        handleOpeningError(error)
+                        sender.presentError(error)
                     }
                 }
             }
             
+            let tabbingPreference = isAutomaticTabbing ? .always : DocumentWindow.tabbingPreference
             await withThrowingTaskGroup { group in
                 for url in remainingURLs {
-                    group.addTask { try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true) }
+                    group.addTask {
+                        try await DocumentWindow.$tabbingPreference.withValue(tabbingPreference) {
+                            try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true)
+                        }
+                    }
                 }
                 
                 while let result = await group.nextResult() {
                     switch result {
                         case .success:
                             reply = .success
+                        case .failure(CocoaError.userCancelled):
+                            if reply == .failure {
+                                reply = .cancel
+                            }
                         case .failure(let error):
-                            handleOpeningError(error)
+                            sender.presentError(error)
                     }
                 }
             }
             
-            if isAutomaticTabbing {
-                DocumentWindow.tabbingPreference = nil
-            }
-            
-            NSApp.reply(toOpenOrPrint: reply)
+            sender.reply(toOpenOrPrint: reply)
         }
     }
     
@@ -405,10 +401,7 @@ extension Logger {
     /// Shows the What's New panel.
     @IBAction func showWhatsNew(_ sender: Any?) {
         
-        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView(), title: String(localized: "What’s New in CotEditor", table: "WhatsNew", comment: "window title"))
-        self.whatsNewPanel = panel
-        
-        panel.makeKeyAndOrderFront(sender)
+        self.showWhatsNew(releases: FeatureRelease.all)
     }
     
     
@@ -619,6 +612,19 @@ extension Logger {
             item.toolTip = form.localizedDescription
             return item
         }
+    }
+    
+    
+    /// Shows the What's New panel introducing the given releases.
+    ///
+    /// - Parameters:
+    ///   - releases: The releases to introduce, the latest first.
+    private func showWhatsNew(releases: [FeatureRelease]) {
+        
+        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView(releases: releases), title: String(localized: "What’s New in CotEditor", table: "WhatsNew", comment: "window title"))
+        self.whatsNewPanel = panel
+        
+        panel.makeKeyAndOrderFront(nil)
     }
 }
 

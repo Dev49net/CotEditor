@@ -33,6 +33,8 @@ import OSLog
 import ControlUI
 import Defaults
 import DocumentFile
+import EditorConfig
+import ExceptionCatching
 import FileEncoding
 import LineEnding
 import StringUtils
@@ -86,10 +88,12 @@ extension NSTextView: EditorCounter.Source { }
     let syntaxController: SyntaxController
     let lineEndingScanner: LineEndingScanner
     let counter: EditorCounter
-    private(set) var fileEncoding: FileEncoding
+    let gitChangeScanner: GitChangeScanner
+    private(set) var fileEncoding: FileEncoding  { didSet { if fileEncoding != oldValue { self.gitChangeScanner.invalidate() } } }
     private(set) var lineEnding: LineEnding  { didSet { self.lineEndingScanner.baseLineEnding = lineEnding } }
     private(set) var syntaxName: String
     private(set) var mode: Mode
+    private(set) var editorConfig: EditorConfig?
     
     
     // MARK: Private Properties
@@ -114,7 +118,7 @@ extension NSTextView: EditorCounter.Source { }
     
     private var syntaxUpdateObserver: NotificationCenter.ObservationToken?
     private var textStorageObserver: AnyCancellable?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     
     
     // MARK: Lifecycle
@@ -125,7 +129,7 @@ extension NSTextView: EditorCounter.Source { }
         
         let lineEnding = LineEnding.allCases[safe: UserDefaults.standard[.lineEndCharCode]] ?? .lf
         
-        self.fileEncoding = EncodingManager.shared.defaultEncoding
+        self.fileEncoding = UserDefaults.standard.defaultEncoding
         self.lineEnding = lineEnding
         self.syntaxName = SyntaxName.none
         self.mode = .kind(.general)
@@ -133,20 +137,28 @@ extension NSTextView: EditorCounter.Source { }
         self.syntaxController = SyntaxController(textStorage: self.textStorage, syntax: Syntax.none, name: SyntaxName.none)
         self.lineEndingScanner = LineEndingScanner(textStorage: self.textStorage, lineEnding: lineEnding)
         self.counter = EditorCounter(lineRangeCalculator: self.lineEndingScanner)
+        self.gitChangeScanner = GitChangeScanner(textStorage: self.textStorage)
         
         super.init()
         
         self.counter.source = { [weak self] in self?.textView }
+        self.gitChangeScanner.source = { [weak self] in
+            guard let self, let fileURL = self.fileURL else { return nil }
+            
+            return (fileURL, self.fileEncoding.encoding)
+        }
         
+        // -> Apply the initial settings directly, as the document can be initialized on a background thread.
+        self.urlDetector = UserDefaults.standard[.autoLinkDetection] ? URLDetector(textStorage: self.textStorage) : nil
+        self.invalidateMode()
         self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .autoLinkDetection, initial: true)
-                .removeDuplicates()
-                .sink { [unowned self] enabled in
-                    self.urlDetector?.cancel()
-                    self.urlDetector = enabled ? URLDetector(textStorage: self.textStorage) : nil
-                },
-            UserDefaults.standard.publisher(for: .modes, initial: true)
-                .sink { [weak self] _ in self?.invalidateMode() },
+            UserDefaults.standard.observe(.autoLinkDetection) { [unowned self] enabled in
+                self.urlDetector?.cancel()
+                self.urlDetector = enabled ? URLDetector(textStorage: self.textStorage) : nil
+            },
+            UserDefaults.standard.observe([.modes]) { [weak self] in
+                self?.invalidateMode()
+            },
         ]
         
         self.syntaxUpdateObserver = NotificationCenter.default.addObserver(of: SyntaxManager.shared, for: DidManagerUpdateSettingMessage.self) { [weak self] message in
@@ -249,6 +261,7 @@ extension NSTextView: EditorCounter.Source { }
         didSet {
             Task { @MainActor in
                 self.synchronizeFileType()
+                self.gitChangeScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
             }
         }
@@ -358,13 +371,15 @@ extension NSTextView: EditorCounter.Source { }
         let extendedAttributes = ExtendedFileAttributes(dictionary: attributes)
         let isInitialized = self.isInitialized.withLock(\.self)
         let openOptions = PendingOpenOptions.options(for: url)
+        let editorConfig = self.fileURL.flatMap(Self.editorConfig(for:))
+        let specifiedEncoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding
         
         let strategy: String.DecodingStrategy = {
-            if let encoding = self.readingEncoding.withLock(\.self) ?? openOptions?.encoding {
+            if let encoding = specifiedEncoding {
                 return .specific(encoding)
             }
             
-            var encodingCandidates = EncodingManager.shared.fileEncodingCandidates
+            var encodingCandidates = UserDefaults.standard.fileEncodingCandidates
             if isInitialized {  // prioritize the current encoding
                 let currentEncoding = DispatchQueue.syncOnMain { self.fileEncoding.encoding }
                 encodingCandidates.insert(currentEncoding, at: 0)
@@ -380,6 +395,10 @@ extension NSTextView: EditorCounter.Source { }
         
         let (string, fileEncoding) = try String.string(data: data, decodingStrategy: strategy)
         
+        let configEncoding = (data.isEmpty && specifiedEncoding == nil && extendedAttributes.encoding == nil)
+            ? editorConfig?.charset?.fileEncoding
+            : nil
+        
         // store file data in order to check the file content identity in `presentedItemDidChange()`
         self.fileData.withLock { $0 = data }
         
@@ -389,7 +408,7 @@ extension NSTextView: EditorCounter.Source { }
         let fileAttributes = (self.fileURL != nil) ? FileAttributes(dictionary: attributes) : nil
         
         // set read values
-        DispatchQueue.syncOnMain {
+        try DispatchQueue.syncOnMain {
             if let fileAttributes {
                 self.fileAttributes = fileAttributes
                 self.isExecutable = fileAttributes.permissions.user.contains(.execute)
@@ -417,10 +436,17 @@ extension NSTextView: EditorCounter.Source { }
             for textView in self.textViews where textView.hasMarkedText() {
                 textView.inputContext?.discardMarkedText()
             }
-            self.textStorage.replaceCharacters(in: self.textStorage.range, with: string)
             
-            self.fileEncoding = fileEncoding
-            self.lineEnding = self.lineEndingScanner.lineEndings.majorValue() ?? self.lineEnding  // keep default if no line endings are found
+            // fail reading instead of crashing, as setting some contents can raise an exception for an unknown reason (2026-12, macOS 27.2)
+            if let exception = NSException.catching({ self.textStorage.replaceCharacters(in: self.textStorage.range, with: string) }) {
+                Logger.app.error("Failed setting the file content: \(exception.name.rawValue): \(exception.reason ?? "")")
+                throw CocoaError.error(.fileReadCorruptFile, url: url)
+            }
+            
+            // -> The settings in EditorConfig files apply only when the contents cannot tell.
+            self.editorConfig = editorConfig
+            self.fileEncoding = configEncoding ?? fileEncoding
+            self.lineEnding = self.lineEndingScanner.lineEndings.majorValue() ?? editorConfig?.endOfLine?.lineEnding ?? self.lineEnding  // keep default if no line endings are found
             
             // determine syntax (only on the first file open)
             if !isInitialized {
@@ -498,9 +524,15 @@ extension NSTextView: EditorCounter.Source { }
             textView.breakUndoCoalescing()
         }
         
-        // trim trailing whitespace if needed
-        if self.isEditable, !saveOperation.isAutosave, let textView = self.textView as? EditorTextView, textView.isAutomaticWhitespaceTrimmingEnabled {
-            textView.trimTrailingWhitespace()
+        // format text if needed
+        if self.isEditable, let textView = self.textView as? EditorTextView {
+            if !saveOperation.isAutosave, textView.isAutomaticWhitespaceTrimmingEnabled {
+                textView.trimTrailingWhitespace()
+            }
+            
+            if self.editorConfig?.insertFinalNewline == true {
+                textView.insertFinalLineEnding()
+            }
         }
         
         // apply save panel options
@@ -531,6 +563,11 @@ extension NSTextView: EditorCounter.Source { }
             if saveOperation.updatesDocumentFile {
                 assert(data != nil)
                 self.fileData.withLock { $0 = data }
+            }
+            
+            // read the EditorConfig files for the new location
+            if saveOperation == .saveAsOperation {
+                self.editorConfig = Self.editorConfig(for: url)
             }
             
             // apply syntax that is inferred from the filename or the shebang
@@ -645,19 +682,19 @@ extension NSTextView: EditorCounter.Source { }
             alert.messageText = String(
                 localized: "DocumentClosingAlert.message",
                 defaultValue: "Do you want to save the changes made to the document “\(self.displayName!)”?",
-                comment: "Refer the same expression in AppKit.framework by Apple."
+                comment: "refer to Apple’s translation in AppKit.framework"
             ) + "\n" + LossyEncodingError(encoding: self.fileEncoding).localizedDescription
             alert.informativeText = String(
                 localized: "DocumentClosingAlert.lossyEncoding.informativeText",
-                defaultValue: "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving.",
-                comment: "For the first sentence, refer the same expression in AppKit.framework by Apple. For the latter one, refer the DocumentSavingError.lossyEncoding.recoverySuggestion.")
+                defaultValue: "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save.",
+                comment: "For the first sentence, refer to Apple’s translation in AppKit.framework. For the latter one, refer to the DocumentSavingError.lossyEncoding.recoverySuggestion.")
             alert.addButton(withTitle: String(
                 localized: "DocumentSavingError.lossyEncoding.recoveryOption.save",
                 defaultValue: "Save Available Text"))
             alert.addButton(withTitle: String(
                 localized: "DocumentClosingAlert.button.dontSave",
                 defaultValue: "Don’t Save",
-                comment: "Refer the same expression in AppKit.framework by Apple."))
+                comment: "refer to Apple’s translation in AppKit.framework"))
             alert.addButton(withTitle: String(localized: .cancel))
             alert.buttons[1].hasDestructiveAction = true
             alert.window.identifier = .contentDependentAlert
@@ -697,6 +734,7 @@ extension NSTextView: EditorCounter.Source { }
         self.textStorageObserver?.cancel()
         self.defaultObservers.removeAll()
         self.counter.cancel()
+        self.gitChangeScanner.cancel()
         self.syntaxController.cancel()
         self.urlDetector?.cancel()
         self.lineEndingScanner.cancel()
@@ -1293,6 +1331,28 @@ extension NSTextView: EditorCounter.Source { }
     }
     
     
+    /// Reads the EditorConfig files that apply to the given file.
+    ///
+    /// - Parameters:
+    ///   - fileURL: The location of the document file.
+    /// - Returns: The settings, or `nil` if the user doesn’t apply them.
+    private nonisolated static func editorConfig(for fileURL: URL) -> EditorConfig? {
+        
+        guard UserDefaults.standard[.prefersEditorConfig] else { return nil }
+        
+        // -> The sandbox allows reading the files only in the folders the user allowed or opened.
+        let scopeURLs = DispatchQueue.syncOnMain { FolderAccessManager.shared.scopeURLs(for: fileURL) }
+        let accessingURLs = scopeURLs.filter { $0.startAccessingSecurityScopedResource() }
+        defer {
+            for url in accessingURLs {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        
+        return EditorConfig(for: fileURL)
+    }
+    
+    
     /// Creates a unique file URL for `autosavedContentsFileURL` to use in Autosave Elsewhere.
     ///
     /// Let the content backup in `~/Library/Autosaved Information/` directory,
@@ -1526,7 +1586,7 @@ extension NSTextView: EditorCounter.Source { }
                             alert.addButton(withTitle: String(localized: .cancel))
                             alert.addButton(withTitle: String(localized: "UnsavedReinterpretationAlert.button.discard",
                                                               defaultValue: "Discard Changes",
-                                                              comment: "Refer the same expression by Apple."))
+                                                              comment: "refer to Apple’s translation"))
                             alert.buttons.last?.hasDestructiveAction = true
                             alert.window.identifier = .contentDependentAlert
                             
@@ -1658,7 +1718,7 @@ extension NSTextView: EditorCounter.Source { }
                          defaultValue: "The file has been changed by another application. There are also unsaved changes in CotEditor.")
                 : String(localized: "UpdatedByExternalProcessAlert.message",
                          defaultValue: "The file has been changed by another application.",
-                         comment: "Refer to the same expression by Apple.")
+                         comment: "refer to Apple’s translation")
             alert.informativeText = String(localized: "UpdatedByExternalProcessAlert.informativeText",
                                            defaultValue: "Do you want to keep CotEditor’s version or update it to the modified version?",
                                            comment: "version refers to the document’s contents")
@@ -1800,7 +1860,7 @@ enum ReinterpretationError: LocalizedError {
                 
             case .reinterpretationFailed(let encoding):
                 String(localized: "ReinterpretationError.reinterpretationFailed.description",
-                       defaultValue: "The document could not be reinterpreted using text encoding “\(String.localizedName(of: encoding)).”")
+                       defaultValue: "The document couldn’t be reinterpreted using the text encoding “\(String.localizedName(of: encoding)).”")
         }
     }
     
@@ -1834,7 +1894,7 @@ struct LossyEncodingError: LocalizedError, RecoverableError {
     var recoverySuggestion: String? {
         
         String(localized: "LossyEncodingError.recoverySuggestion",
-               defaultValue: "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?")
+               defaultValue: "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?")
     }
     
     
@@ -1892,8 +1952,8 @@ private struct DocumentSavingError: LocalizedError, CustomNSError {
     var recoverySuggestion: String? {
         
         String(localized: "DocumentSavingError.lossyEncoding.recoverySuggestion",
-               defaultValue: "Incompatible characters are either substituted or removed in saving. Do you want to save anyway?",
-               comment: "“save anyway” is the standard phrase in macOS. Refer the Apple's translation.")
+               defaultValue: "Incompatible characters will be replaced or removed when you save. Do you want to save anyway?",
+               comment: "“save anyway” is the standard phrase in macOS. Refer to Apple’s translation.")
     }
     
     

@@ -243,7 +243,7 @@ private struct FileScopeMenu: View {
             .disabled(self.selection.fileScope.isEmpty)
             
             if !self.savedScopes.scopes.isEmpty {
-                Picker(.init("Saved Scopes", table: "Document", comment: "verb; menu item"), selection: $selection.name) {
+                Picker(.init("Saved Scopes", table: "Document", comment: "noun; menu item"), selection: $selection.name) {
                     ForEach(self.savedScopes.sortedNames, id: \.self) { name in
                         Label(name, systemImage: "text.magnifyingglass")
                             .tag(name)
@@ -284,11 +284,9 @@ private struct FileScopeMenu: View {
             .scenePadding()
             .presentationSizing(.fitted)
         }
-        .onReceive(UserDefaults.standard.publisher(for: .folderFindSavedScopes, initial: true)) { scopesData in
-            self.savedScopes.update(scopesData)
-            
+        .onChange(of: self.savedScopes.scopes, initial: true) { _, scopes in
             if let name = self.selection.name {
-                if let fileScope = self.savedScopes.scopes[name] {
+                if let fileScope = scopes[name] {
                     self.selection.fileScope = fileScope
                 } else {
                     self.selection.name = nil

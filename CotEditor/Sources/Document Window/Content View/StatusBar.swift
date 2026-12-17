@@ -25,7 +25,6 @@
 
 import SwiftUI
 import StoreKit
-import Combine
 import ControlUI
 import Defaults
 import DocumentFile
@@ -39,7 +38,7 @@ struct StatusBar: View {
         var document: DataDocument?  { willSet { self.invalidateObservation(document: newValue) } }
         
         private var isActive: Bool = false
-        private var defaultsObserver: AnyCancellable?
+        private var defaultsObserver: DefaultsObservation?
         
         
         init(document: DataDocument? = nil) {
@@ -60,13 +59,9 @@ struct StatusBar: View {
     
     var body: some View {
         
-        if #available(macOS 27, *) {
+        VStack(spacing: 0) {
+            Divider()
             self.contentView
-        } else {
-            VStack(spacing: 0) {
-                Divider()
-                self.contentView
-            }
         }
     }
     
@@ -128,6 +123,9 @@ struct StatusBar: View {
             if #available(macOS 27, *) {
                 container
                     .frame(height: 13)
+                    .padding(.vertical, 9)
+                    .padding(.leading)
+                    .padding(.trailing, 2)
             } else {
                 container
                     .frame(height: 18)
@@ -164,10 +162,9 @@ private extension StatusBar.Model {
             .showStatusBarLine,
             .showStatusBarColumn,
         ]
-        let publishers = editorDefaultKeys.map { UserDefaults.standard.publisher(for: $0) }
-        self.defaultsObserver = Publishers.MergeMany(publishers)
-            .map { _ in UserDefaults.standard.statusBarEditorInfo }
-            .sink { [weak self] in (self?.document as? TextDocument)?.counter.statusBarRequirements = $0 }
+        self.defaultsObserver = UserDefaults.standard.observe(editorDefaultKeys) { [weak self] in
+            (self?.document as? TextDocument)?.counter.statusBarRequirements = UserDefaults.standard.statusBarEditorInfo
+        }
     }
     
     

@@ -1,13 +1,13 @@
 {
-  "originHash" : "028bf4775a374fe4e1f7e52594db5fbd18f3e340f1023cbc8af8c3b875ebc3b7",
+  "originHash" : "45016fdfb743fcaa87564652a0641e0960399c267f02d5be8b9900b5e2ddd44c",
   "pins" : [
     {
       "identity" : "sparkle",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparkle-project/Sparkle",
       "state" : {
-        "revision" : "ab7d71291238df6e0492143b120c9b696a35f603",
-        "version" : "2.10.1"
+        "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
+        "version" : "2.11.0"
       }
     },
     {
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tree-sitter/tree-sitter-c-sharp",
       "state" : {
-        "revision" : "d4bbe18103c3380c6454085e589d2610938da142",
-        "version" : "0.24.0"
+        "revision" : "3db5b2b504ca9d7d2122d7b6867427960285e30b",
+        "version" : "0.25.0"
       }
     },
     {
@@ -222,8 +222,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tree-sitter/tree-sitter-scala",
       "state" : {
-        "revision" : "c79c32802938e735c11877af1cff14a3ef88488e",
-        "version" : "0.26.14"
+        "revision" : "2fa089df25c34d701f8cf1a3182c1cb6e5db72b3",
+        "version" : "0.26.15"
       }
     },
     {
@@ -265,8 +265,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpsim/Yams",
       "state" : {
-        "revision" : "a2bfbce1e81b25c497111762e8082d1062c9cee0",
-        "version" : "6.3.0"
+        "revision" : "ec58c1dfc0eed69642d2a68458449e72edcdcabf",
+        "version" : "6.4.1"
       }
     }
   ],

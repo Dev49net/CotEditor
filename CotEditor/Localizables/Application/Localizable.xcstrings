@@ -763,7 +763,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limpiar"
+            "value" : "Borrar"
           }
         },
         "fr" : {
@@ -1430,7 +1430,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk…"
+            "value" : "Wijzig…"
           }
         },
         "pl" : {
@@ -1555,7 +1555,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk"
+            "value" : "Wijzig"
           }
         },
         "pl" : {
@@ -1638,7 +1638,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editar el elemento seleccionado"
+            "value" : "Editar el ítem seleccionado"
           }
         },
         "fr" : {
@@ -1680,7 +1680,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bewerk geselecteerd item"
+            "value" : "Wijzig geselecteerd item"
           }
         },
         "pl" : {
@@ -2245,7 +2245,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hinzufügen"
+            "value" : "Einfügen"
           }
         },
         "en" : {
@@ -2354,6 +2354,256 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "插入"
+          }
+        }
+      }
+    },
+    "Action.moveDown.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posunout dolů"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach unten bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move Down"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Down"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer vers le bas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नीचे मूव करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lefelé mozgatás"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta in basso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下に移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래로 이동"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga omlaag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieś w dół"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para Baixo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить ниже"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağıya Taşı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити нижче"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下移"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向下移動"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向下移動"
+          }
+        }
+      }
+    },
+    "Action.moveUp.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posunout nahoru"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move Up"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer vers le haut"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऊपर मूव करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Felfelé mozgatás"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta in alto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上に移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위로 이동"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga omhoog"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieś w górę"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para Cima"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить выше"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarıya Taşı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити вище"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上移"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向上移動"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向上移動"
           }
         }
       }
@@ -2555,7 +2805,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hernoem '%@'"
+            "value" : "Wijzig naam van '%@'"
           }
         },
         "pl" : {
@@ -3733,6 +3983,131 @@
         }
       }
     },
+    "Action.select.label" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Select"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccionar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चुनें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiválasztás"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecteer"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇"
+          }
+        }
+      }
+    },
     "Action.share.ellipsis.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -4484,7 +4859,7 @@
       }
     },
     "CloudSettingsError.iCloudUnavailable.description" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4495,7 +4870,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive ist nicht verfügbar."
+            "value" : "iCloud Drive ist nicht verfügbar."
           }
         },
         "en" : {
@@ -4513,13 +4888,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive no está disponible."
+            "value" : "iCloud Drive no está disponible."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive n’est pas disponible."
+            "value" : "iCloud Drive n’est pas disponible."
           }
         },
         "hi" : {
@@ -4555,7 +4930,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive is niet beschikbaar."
+            "value" : "iCloud Drive is niet beschikbaar."
           }
         },
         "pl" : {
@@ -4767,7 +5142,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La recherche de copies des réglages sur iCloud a échoué."
+            "value" : "Impossible de trouver des copies des réglages sur iCloud."
           }
         },
         "hi" : {
@@ -4803,7 +5178,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Het zoeken naar kopieën van de instellingen in iCloud is mislukt."
+            "value" : "De kopieën van de instellingen konden niet worden gevonden in iCloud."
           }
         },
         "pl" : {
@@ -4857,7 +5232,7 @@
       }
     },
     "DeletionConfirmation.message" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -4983,7 +5358,7 @@
       }
     },
     "DeletionConfirmation.title" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5019,7 +5394,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Souhaitez-vous vraiment supprimer « %@ » ?"
+            "value" : "Voulez-vous vraiment supprimer « %@ » ?"
           }
         },
         "hi" : {
@@ -5246,7 +5621,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um sie in diesem Fenster zu öffnen, schließ zuerst das bestehende Fenster."
+            "value" : "Um sie in diesem Fenster zu öffnen, schließe zuerst das bestehende Fenster."
           }
         },
         "en" : {
@@ -5360,7 +5735,7 @@
       }
     },
     "DocumentClosingAlert.button.dontSave" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5486,7 +5861,7 @@
       }
     },
     "DocumentClosingAlert.lossyEncoding.informativeText" : {
-      "comment" : "For the first sentence, refer the same expression in AppKit.framework by Apple. For the latter one, refer the DocumentSavingError.lossyEncoding.recoverySuggestion.",
+      "comment" : "For the first sentence, refer to Apple’s translation in AppKit.framework. For the latter one, refer to the DocumentSavingError.lossyEncoding.recoverySuggestion.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -5504,13 +5879,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving."
+            "value" : "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your changes will be lost if you don’t save them. Incompatible characters are either substituted or removed in saving."
+            "value" : "Your changes will be lost if you don’t save them. Incompatible characters will be replaced or removed when you save."
           }
         },
         "es" : {
@@ -5558,7 +5933,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je wijzigingen gaan verloren als je ze niet bewaart. Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan."
+            "value" : "Je wijzigingen gaan verloren als je ze niet bewaart. Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren."
           }
         },
         "pl" : {
@@ -5612,7 +5987,7 @@
       }
     },
     "DocumentClosingAlert.message" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -6633,25 +7008,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Opening such a large file can make the application slow or unresponsive.\n\nDo you really want to open the file?"
+            "value" : "Opening such a large file can make the app slow or unresponsive.\n\nDo you really want to open the file?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opening such a large file can make the application slow or unresponsive.\n\nDo you really want to open the file?"
+            "value" : "Opening such a large file can make the app slow or unresponsive.\n\nDo you really want to open the file?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir un archivo tan grande puede hacer que la aplicación sea lenta o que no responda.\n\n¿De verdad quieres abrir el archivo?"
+            "value" : "Abrir un archivo tan grande puede hacer que la app sea lenta o que no responda.\n\n¿De verdad quieres abrir el archivo?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En ouvrant un fichier d’aussi grande taille, il se peut que l’application ralentisse ou ne réponde plus.\n\nVoulez-vous tout de même ouvrir ce fichier ?"
+            "value" : "En ouvrant un fichier d’aussi grande taille, il se peut que l’app ralentisse ou ne réponde plus.\n\nVoulez-vous tout de même ouvrir ce fichier ?"
           }
         },
         "hi" : {
@@ -6687,7 +7062,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het openen van zo’n groot bestand kan de applicatie traag of onresponsief maken.\n\nWil je het bestand echt openen?"
+            "value" : "Het openen van zo’n groot bestand kan de app traag of onresponsief maken.\n\nWil je het bestand echt openen?"
           }
         },
         "pl" : {
@@ -6993,7 +7368,7 @@
       }
     },
     "DocumentSavingError.lossyEncoding.recoverySuggestion" : {
-      "comment" : "“save anyway” is the standard phrase in macOS. Refer the Apple's translation.",
+      "comment" : "“save anyway” is the standard phrase in macOS. Refer to Apple’s translation.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7011,13 +7386,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to save anyway?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to save anyway?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatible characters are either substituted or removed in saving. Save anyway?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Save anyway?"
           }
         },
         "es" : {
@@ -7065,7 +7440,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan. Wil je het document toch bewaren?"
+            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren. Wil je het document toch bewaren?"
           }
         },
         "pl" : {
@@ -7651,7 +8026,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambio de codificación del texto"
+            "value" : "Cambio de codificación de texto"
           }
         },
         "fr" : {
@@ -7747,7 +8122,7 @@
       }
     },
     "FileCopyFormat.numbered" : {
-      "comment" : "duplicated form of filename with number",
+      "comment" : "duplicated form of filename with number; refer to Apple’s translation in the Finder",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7777,7 +8152,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia de %1$@ %2$lld"
+            "value" : "%1$@ copia %2$lld"
           }
         },
         "fr" : {
@@ -7807,13 +8182,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@のコピー %2$lld"
+            "value" : "%1$@のコピー%2$lld"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ 복사본 %2$lld"
+            "value" : "%1$@ 복사본 %2$lld"
           }
         },
         "nl" : {
@@ -7831,13 +8206,13 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ - cópia %2$lld"
+            "value" : "%1$@ - cópia %2$lld"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ копия %2$lld"
+            "value" : "%1$@ — копия %2$lld"
           }
         },
         "tr" : {
@@ -7855,13 +8230,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@_副本 %2$lld"
+            "value" : "%1$@_副本%2$lld"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@拷貝 %2$lld"
+            "value" : "%1$@拷貝%2$lld"
           }
         },
         "zh-HK" : {
@@ -7873,7 +8248,7 @@
       }
     },
     "FileCopyFormat.single" : {
-      "comment" : "duplicated form of filename",
+      "comment" : "duplicated form of filename; refer to Apple’s translation in the Finder",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -7903,7 +8278,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia de %@"
+            "value" : "%@ copia"
           }
         },
         "fr" : {
@@ -7939,7 +8314,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 복사본"
+            "value" : "%@ 복사본"
           }
         },
         "nl" : {
@@ -7957,13 +8332,13 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ - cópia"
+            "value" : "%@ - cópia"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ копия"
+            "value" : "%@ — копия"
           }
         },
         "tr" : {
@@ -8070,7 +8445,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het absolute pad van het geplaatste bestand."
+            "value" : "Het absolute pad van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8129,7 +8504,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Název nadřazeného adresáře přetaženého souboru."
+            "value" : "Název nadřazené složky přetaženého souboru."
           }
         },
         "de" : {
@@ -8141,19 +8516,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The parent directory name of the dropped file."
+            "value" : "The name of the dropped file’s parent folder."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The parent directory name of the dropped file."
+            "value" : "The name of the dropped file’s parent folder."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El nombre del directorio padre del archivo soltado."
+            "value" : "El nombre de la carpeta superior del archivo soltado."
           }
         },
         "fr" : {
@@ -8164,8 +8539,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "ड्रॉप की गई फ़ाइल की मूल डायरेक्टरी का नाम।"
+            "state" : "needs_review",
+            "value" : "ड्रॉप की गई फ़ाइल के मूल फ़ोल्डर का नाम।"
           }
         },
         "hu" : {
@@ -8183,43 +8558,43 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドロップ元ファイルのあるディレクトリ名"
+            "value" : "ドロップ元ファイルのあるフォルダの名前"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "드롭한 파일의 상위 디렉토리 이름"
+            "state" : "needs_review",
+            "value" : "드롭한 파일의 상위 폴더 이름"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van de bovenliggende map van het geplaatste bestand."
+            "value" : "De naam van de bovenliggende map van het neergezette bestand."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nazwa katalogu nadrzędnego upuszczonego pliku."
+            "state" : "needs_review",
+            "value" : "Nazwa folderu nadrzędnego upuszczonego pliku."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O nome do diretório pai do arquivo solto."
+            "state" : "needs_review",
+            "value" : "O nome da pasta que contém o arquivo solto."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Имя родительского каталога перетаскиваемого файла."
+            "value" : "Имя родительской папки перетаскиваемого файла."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bırakılan dosyanın üst dizininin adı."
+            "value" : "Bırakılan dosyanın üst klasörünün adı."
           }
         },
         "uk" : {
@@ -8231,19 +8606,19 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拖拽的文件的上级目录"
+            "value" : "拖拽的文件所在文件夹的名称"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拖拽的檔案的上級目錄"
+            "value" : "拖拽的檔案所在檔案夾的名稱"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拖放檔案的上層目錄名稱。"
+            "value" : "拖放檔案所在資料夾的名稱。"
           }
         }
       }
@@ -8254,121 +8629,121 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obsah souboru."
+            "value" : "Obsah přetaženého souboru."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Dateiinhalt."
+            "value" : "Der Inhalt der abgelegten Datei."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The file content."
+            "value" : "The content of the dropped file."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The file content."
+            "value" : "The content of the dropped file."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El contenido del archivo."
+            "value" : "El contenido del archivo soltado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le contenu du fichier."
+            "value" : "Le contenu du fichier déposé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़ाइल की सामग्री।"
+            "value" : "ड्रॉप की गई फ़ाइल की सामग्री।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A fájl tartalma."
+            "value" : "A behúzott fájl tartalma."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il contenuto del file."
+            "value" : "Il contenuto del file trascinato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ファイル内容"
+            "value" : "ドロップ元ファイルの内容"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "파일 내용"
+            "value" : "드롭한 파일의 내용"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De bestandsinhoud."
+            "value" : "De inhoud van het neergezette bestand."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zawartość pliku."
+            "value" : "Zawartość upuszczonego pliku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O conteúdo do arquivo."
+            "value" : "O conteúdo do arquivo solto."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Содержимое файла."
+            "value" : "Содержимое перетаскиваемого файла."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dosya içeriği."
+            "value" : "Bırakılan dosyanın içeriği."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вміст файлу."
+            "value" : "Вміст перетягнутого файлу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文件内容"
+            "value" : "拖拽的文件的内容"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案內容"
+            "value" : "拖拽的檔案的內容"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案內容"
+            "value" : "拖放檔案的內容"
           }
         }
       }
@@ -8445,7 +8820,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand."
+            "value" : "De extensie van het neergezette bestand."
           }
         },
         "pl" : {
@@ -8570,7 +8945,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand (geconverteerd naar kleine letters)."
+            "value" : "De extensie van het neergezette bestand (geconverteerd naar kleine letters)."
           }
         },
         "pl" : {
@@ -8695,7 +9070,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De extensie van het geplaatste bestand (geconverteerd naar hoofdletters)."
+            "value" : "De extensie van het neergezette bestand (geconverteerd naar hoofdletters)."
           }
         },
         "pl" : {
@@ -8820,7 +9195,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van het geplaatste bestand, inclusief de extensie, indien aanwezig."
+            "value" : "De naam van het neergezette bestand, inclusief de extensie, indien aanwezig."
           }
         },
         "pl" : {
@@ -8891,13 +9266,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The dropped file’s name without extension."
+            "value" : "The dropped file’s name without the extension."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dropped file’s name without extension."
+            "value" : "The dropped file’s name without the extension."
           }
         },
         "es" : {
@@ -8945,7 +9320,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van het geplaatste bestand zonder extensie."
+            "value" : "De naam van het neergezette bestand zonder extensie."
           }
         },
         "pl" : {
@@ -9153,7 +9528,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El ancho de la imagen."
+            "value" : "La anchura de la imagen."
           }
         },
         "fr" : {
@@ -9320,7 +9695,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het relatieve pad tussen het geplaatste bestand en het document."
+            "value" : "Het relatieve pad tussen het neergezette bestand en het document."
           }
         },
         "pl" : {
@@ -9499,7 +9874,7 @@
       }
     },
     "FilterField.recentMenu.clear.label" : {
-      "comment" : "verb; menu item; Refer to the localization for “Clear Recent Searches” by Apple",
+      "comment" : "verb; menu item; refer to Apple’s translation of “Clear Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -9625,7 +10000,7 @@
       }
     },
     "FilterField.recentMenu.label" : {
-      "comment" : "noun; menu item header; Refer to the localization for “Recent Searches” by Apple",
+      "comment" : "noun; menu item header; refer to Apple’s translation of “Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -9751,7 +10126,7 @@
       }
     },
     "FilterField.recentMenu.noItem.label" : {
-      "comment" : "verb; menu item; Refer to the localization for “No Recent Searches” by Apple",
+      "comment" : "noun; menu item; refer to Apple’s translation of “No Recent Searches”",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -10002,8 +10377,127 @@
         }
       }
     },
+    "Highlighted text" : {
+      "comment" : "accessibility label; refer to Apple’s translation in BlissReader.framework",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvýrazněný text"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierter Text"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlighted text"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto resaltado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte surligné"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाइलाइट टेक्स्ट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiemelt szöveg"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo evidenziato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハイライトされたテキスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하이라이트된 텍스트"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemarkeerde tekst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyróżniony tekst"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto destacado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выделенный текст"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vurgulanan metin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виділений текст"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高亮标记文本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "畫重點的文字"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已重點標示的文字"
+          }
+        }
+      }
+    },
     "ImportDuplicationError.description" : {
-      "comment" : "%@ is a name of a setting. Refer to the same expression by Apple.",
+      "comment" : "%@ is a name of a setting. Refer to Apple’s translation.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -10129,7 +10623,7 @@
       }
     },
     "ImportDuplicationError.recoverySuggestion" : {
-      "comment" : "Refer to similar expressions by Apple.",
+      "comment" : "refer to Apple’s translation of similar phrases",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -10668,7 +11162,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Souhaitez-vous convertir toutes les fins de ligne en %@, le plus courant dans le document ?"
+            "value" : "Voulez-vous convertir toutes les fins de ligne en %@, le plus courant dans le document ?"
           }
         },
         "hi" : {
@@ -11080,7 +11574,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag niet opnieuw naar dit document"
+            "value" : "Vraag niet opnieuw voor dit document"
           }
         },
         "pl" : {
@@ -11134,13 +11628,13 @@
       }
     },
     "InvalidNameError.duplicated.description" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Název „%@“ je již používán."
+            "value" : "Název „%@“ je už používán."
           }
         },
         "de" : {
@@ -11164,7 +11658,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El nombre “%@” ya está tomado."
+            "value" : "El nombre “%@” ya existe."
           }
         },
         "fr" : {
@@ -11230,7 +11724,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” adı hâlihazırda kullanılıyor."
+            "value" : "“%@” adı önceden kullanılmış."
           }
         },
         "uk" : {
@@ -11242,13 +11736,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”已经在使用中。"
+            "value" : "名称“%@”已被占用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」已經在使用中。"
+            "value" : "名稱「%@」已被使用。"
           }
         },
         "zh-HK" : {
@@ -11271,19 +11765,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf nicht leer sein."
+            "value" : "Der Name darf nicht leer sein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t be empty."
+            "value" : "The name can’t be empty."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t be empty."
+            "value" : "The name can’t be empty."
           }
         },
         "es" : {
@@ -11331,7 +11825,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam mag niet leeg zijn."
+            "value" : "De naam mag niet leeg zijn."
           }
         },
         "pl" : {
@@ -11343,7 +11837,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode estar vazio."
+            "value" : "O nome não pode estar vazio."
           }
         },
         "ru" : {
@@ -11397,19 +11891,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf kein „%@“ enthalten."
+            "value" : "Der Name darf kein „%@“ enthalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t contain “%@”."
+            "value" : "The name can’t contain “%@”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t contain “%@”."
+            "value" : "The name can’t contain “%@”."
           }
         },
         "es" : {
@@ -11457,7 +11951,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam mag geen '%@' bevatten."
+            "value" : "De naam mag geen '%@' bevatten."
           }
         },
         "pl" : {
@@ -11469,7 +11963,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode conter “%@”."
+            "value" : "O nome não pode conter “%@”."
           }
         },
         "ru" : {
@@ -11522,19 +12016,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf keine neuen Zeilen enthalten."
+            "value" : "Der Name darf keine Zeilenumbrüche enthalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t contain new lines."
+            "value" : "The name can’t contain line breaks."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t contain new lines."
+            "value" : "The name can’t contain line breaks."
           }
         },
         "es" : {
@@ -11551,8 +12045,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "नाम में नई पंक्तियाँ नहीं हो सकतीं।"
+            "state" : "needs_review",
+            "value" : "नाम में लाइन ब्रेक नहीं हो सकते।"
           }
         },
         "hu" : {
@@ -11582,7 +12076,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam kan geen nieuwe regels bevatten."
+            "value" : "De naam mag geen regeleinden bevatten."
           }
         },
         "pl" : {
@@ -11593,8 +12087,8 @@
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O nome não pode conter novas linhas."
+            "state" : "needs_review",
+            "value" : "O nome não pode conter quebras de linha."
           }
         },
         "ru" : {
@@ -11606,7 +12100,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ad yeni satırlar içeremez."
+            "value" : "Ad, satır sonu içeremez."
           }
         },
         "uk" : {
@@ -11636,7 +12130,7 @@
       }
     },
     "InvalidNameError.recoverySuggestion" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -11690,7 +12184,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegline uno differente."
+            "value" : "Scegline un altro."
           }
         },
         "ja" : {
@@ -11898,19 +12392,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name darf nicht mit einem Punkt „.“ beginnen."
+            "value" : "Der Name darf nicht mit einem Punkt „.“ beginnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Name can’t begin with a dot “.”."
+            "value" : "The name can’t begin with a dot “.”."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name can’t begin with a dot “.”."
+            "value" : "The name can’t begin with a dot “.”."
           }
         },
         "es" : {
@@ -11958,7 +12452,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Naam kan niet beginnen met een punt (.)."
+            "value" : "De naam mag niet met een punt (.) beginnen."
           }
         },
         "pl" : {
@@ -11970,7 +12464,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome não pode começar com um ponto “.”."
+            "value" : "O nome não pode começar com um ponto “.”."
           }
         },
         "ru" : {
@@ -12143,25 +12637,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyplňte následující šablonu a odešlete ji na %1$@, nebo ji odešlete na %2$@. Upozorňujeme, že obsah odeslaného e-mailu může být sdílen na stránce problému (Issue page). Obsah napište buď v angličtině nebo v japonštině."
+            "value" : "Vyplňte následující šablonu a odešlete ji na %1$@, nebo ji odešlete na %2$@. Upozorňujeme, že obsah odeslaného e-mailu může být sdílen na stránce problému (Issues page). Obsah napište buď v angličtině nebo v japonštině."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fülle die folgende Vorlage aus und poste sie auf %1$@ oder sende sie an %2$@. Beachte, dass der Inhalt deiner E-Mail auf der Issue-Seite geteilt werden kann. Bitte schreibe deine Nachricht auf Englisch oder Japanisch."
+            "value" : "Fülle die folgende Vorlage aus und poste sie auf %1$@ oder sende sie an %2$@. Beachte, dass der Inhalt deiner E-Mail auf der Issues-Seite geteilt werden kann. Bitte schreibe deine Nachricht auf Englisch oder Japanisch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issue page. Write your message in either English or Japanese."
+            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issues page. Write your message in either English or Japanese."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issue page. Write your message in either English or Japanese."
+            "value" : "Fill in the following template, then post it on %1$@ or send it to %2$@. Note that the content of your email may be shared on the Issues page. Write your message in either English or Japanese."
           }
         },
         "es" : {
@@ -12179,7 +12673,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "निम्नलिखित टेम्पलेट भरें, फिर इसे %1$@ पर पोस्ट करें या %2$@ पर भेजें। ध्यान दें कि आपके ईमेल की सामग्री Issue पेज पर साझा की जा सकती है। अपना संदेश अंग्रेज़ी या जापानी में लिखें।"
+            "value" : "निम्नलिखित टेम्पलेट भरें, फिर इसे %1$@ पर पोस्ट करें या %2$@ पर भेजें। ध्यान दें कि आपके ईमेल की सामग्री Issues पेज पर साझा की जा सकती है। अपना संदेश अंग्रेज़ी या जापानी में लिखें।"
           }
         },
         "hu" : {
@@ -12197,7 +12691,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以下のテンプレートに記入して%1$@に投稿するか%2$@にメールを送ってください。送られたメールの内容はIssueページで公開される可能性があります。本文は英語か日本語、どちらかでお書きください。"
+            "value" : "以下のテンプレートに記入して%1$@に投稿するか%2$@にメールを送ってください。送られたメールの内容はIssuesページで公開される可能性があります。本文は英語または日本語でお書きください。"
           }
         },
         "ko" : {
@@ -12245,13 +12739,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按照示例进行填写，并将它发布到%1$@上或是通过邮件发送到%2$@。请注意，通过邮件发送的内容也会被共享至Issue页面。请使用英文或者日文书写报告内容。"
+            "value" : "按照示例进行填写，并将它发布到%1$@上或是通过邮件发送到%2$@。请注意，通过邮件发送的内容也会被共享至Issues页面。请使用英文或者日文书写报告内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按照示例進行填寫，並將它釋出到%1$@上或是透過郵件傳送到%2$@。請注意，透過郵件傳送的內容也會被共享至Issue頁面。請使用英文或者日文書寫報告內容。"
+            "value" : "按照示例進行填寫，並將它釋出到%1$@上或是透過郵件傳送到%2$@。請注意，透過郵件傳送的內容也會被共享至Issues頁面。請使用英文或者日文書寫報告內容。"
           }
         },
         "zh-HK" : {
@@ -12835,7 +13329,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foutrapport"
+            "value" : "Probleemrapport"
           }
         },
         "pl" : {
@@ -13652,13 +14146,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatible characters are either substituted or removed in saving. Do you want to change the text encoding and review the incompatible characters?"
+            "value" : "Incompatible characters will be replaced or removed when you save. Do you want to change the text encoding and review the incompatible characters?"
           }
         },
         "es" : {
@@ -13706,7 +14200,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het opslaan. Wil je de tekstcodering wijzigen en de niet-compatibele tekens controleren?"
+            "value" : "Incompatibele tekens worden vervangen of verwijderd tijdens het bewaren. Wil je de tekstcodering wijzigen en de incompatibele tekens controleren?"
           }
         },
         "pl" : {
@@ -14418,7 +14912,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laboratorio"
+            "value" : "Lab"
           }
         },
         "fr" : {
@@ -14956,7 +15450,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gedrukt op %@"
+            "value" : "Afgedrukt op %@"
           }
         },
         "pl" : {
@@ -15152,13 +15646,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The document could not be reinterpreted using text encoding “%@.”"
+            "value" : "The document couldn’t be reinterpreted using the text encoding “%@.”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The document could not be reinterpreted using text encoding “%@”."
+            "value" : "The document couldn’t be reinterpreted using the text encoding “%@”."
           }
         },
         "es" : {
@@ -15331,7 +15825,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het document kan zijn opgeslagen met een andere tekstcodering, of het is geen tekstbestand."
+            "value" : "Het document kan zijn bewaard met een andere tekstcodering, of het is geen tekstbestand."
           }
         },
         "pl" : {
@@ -15385,7 +15879,7 @@
       }
     },
     "RemoteDocumentClosingAlert.button.dontSave" : {
-      "comment" : "verb; button; Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "verb; button; refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -15528,13 +16022,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The remote connection is disconnected. Your changes have not been sent."
+            "value" : "The remote connection was lost. Your changes have not been sent."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The remote connection is disconnected. Your changes have not been sent."
+            "value" : "The remote connection was lost. Your changes have not been sent."
           }
         },
         "es" : {
@@ -15546,7 +16040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La connexion distante est interrompue. Vos modifications n’ont pas été envoyées."
+            "value" : "La connexion distante a été interrompue. Vos modifications n’ont pas été envoyées."
           }
         },
         "hi" : {
@@ -15582,7 +16076,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De verbinding op afstand is verbroken. Je wijzigingen zijn niet verstuurd."
+            "value" : "De externe verbinding is verbroken. Je wijzigingen zijn niet verstuurd."
           }
         },
         "pl" : {
@@ -16029,13 +16523,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The remote connection for “%@” was disconnected."
+            "value" : "The remote connection for “%@” was lost."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The remote connection for “%@” was disconnected."
+            "value" : "The remote connection for “%@” was lost."
           }
         },
         "es" : {
@@ -16083,7 +16577,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De verbinding op afstand voor '%@' is verbroken."
+            "value" : "De externe verbinding voor '%@' is verbroken."
           }
         },
         "pl" : {
@@ -16262,7 +16756,7 @@
       }
     },
     "RMateServer.ListenError.invalidPort.description" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -16274,7 +16768,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Anschlussname ist ungültig."
+            "value" : "Die Portnummer ist ungültig."
           }
         },
         "en" : {
@@ -16948,7 +17442,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ファイル名に無効な文字が含まれている可能性があります。リモートコンピュータ上でファイル名を変更してから、やり直してください。"
+            "value" : "ファイル名に無効な文字が含まれている可能性があります。リモートコンピュータ上でファイル名を変更してから、やり直してみてください。"
           }
         },
         "ko" : {
@@ -17043,7 +17537,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir algunos archivos remotos."
+            "value" : "No se han podido abrir algunos archivos remotos."
           }
         },
         "fr" : {
@@ -17231,13 +17725,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Un solo comando rmate puede abrir hasta %lld archivo a la vez."
+                  "value" : "Un solo comando rmate puede abrir hasta %lld archivo a la vez."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Un solo comando rmate puede abrir hasta %lld archivos a la vez."
+                  "value" : "Un solo comando rmate puede abrir hasta %lld archivos a la vez."
                 }
               }
             }
@@ -17517,6 +18011,131 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "ScriptError.documentChanged.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokument nelze aktualizovat, protože byl změněn během běhu skriptu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Dokument konnte nicht aktualisiert werden, da es während der Ausführung des Skripts geändert wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The document couldn’t be updated because it was modified while the script was running."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The document couldn’t be updated because it was modified while the script was running."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido actualizar el documento porque se ha modificado durante la ejecución del script."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le document n’a pas pu être mis à jour, car il a été modifié pendant l’exécution du script."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दस्तावेज़ को अपडेट नहीं किया जा सका क्योंकि स्क्रिप्ट चलते समय उसे बदल दिया गया था।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dokumentum nem frissíthető, mert a szkript futása közben módosult."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aggiornare il documento perché è stato modificato durante l’esecuzione dello script."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリプト実行中に書類が変更されたため、結果を反映できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트가 실행되는 동안 문서가 변경되었기 때문에 업데이트할 수 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het document kon niet worden bijgewerkt, omdat het is gewijzigd terwijl het script werd uitgevoerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można było uaktualnić dokumentu, ponieważ został zmieniony podczas działania skryptu."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar o documento porque ele foi alterado durante a execução do script."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить документ, так как он был изменен во время выполнения скрипта."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belge, betik çalıştırılırken değiştirildiği için güncellenemedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося оновити документ, оскільки його було змінено під час виконання скрипту."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于文稿在脚本运行期间被更改，因此未能更新。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新文件，因為執行腳本期間文件已被修改。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新文件，因為執行程式碼期間文件已被修改。"
           }
         }
       }
@@ -18218,7 +18837,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het script '%@' kan niet worden uitgevoerd omdat je geen rechten hebt om het uit te voeren."
+            "value" : "Het script '%@' kan niet worden uitgevoerd omdat je geen bevoegdheden hebt om het uit te voeren."
           }
         },
         "pl" : {
@@ -18289,13 +18908,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Check the permission of the script file."
+            "value" : "Check the script file’s permissions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the permission of the script file."
+            "value" : "Check the script file’s permissions."
           }
         },
         "es" : {
@@ -18313,7 +18932,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्क्रिप्ट फ़ाइल की अनुमति जाँचें।"
+            "value" : "स्क्रिप्ट फ़ाइल की अनुमतियाँ जाँचें।"
           }
         },
         "hu" : {
@@ -18343,7 +18962,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer de rechten van het scriptbestand."
+            "value" : "Controleer de bevoegdheden van het scriptbestand."
           }
         },
         "pl" : {
@@ -18647,7 +19266,7 @@
       }
     },
     "SearchField.recentMenu.clear.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18773,7 +19392,7 @@
       }
     },
     "SearchField.recentMenu.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -18899,7 +19518,7 @@
       }
     },
     "SearchField.recentMenu.noItem.label" : {
-      "comment" : "Refer the same expression in AppKit.framework by Apple.",
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -19536,7 +20155,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Original-Datei für „%@“ wurde gefunden."
+            "value" : "Für „%@“ wurde keine Originaldatei gefunden."
           }
         },
         "en" : {
@@ -19786,7 +20405,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Shift-Taste kann nur mit einer anderen Modifikatortaste verwendet werden."
+            "value" : "Die Umschalttaste kann nur mit einer anderen Sondertaste verwendet werden."
           }
         },
         "en" : {
@@ -19911,19 +20530,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einzelne Tasten sind für einen Kurzbefehl ungültig."
+            "value" : "Eine einzelne Taste ohne Sondertaste kann nicht als Kurzbefehl verwendet werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Single type is invalid for a shortcut."
+            "value" : "A single key without a modifier key can’t be used as a shortcut."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Single type is invalid for a shortcut."
+            "value" : "A single key without a modifier key can’t be used as a shortcut."
           }
         },
         "es" : {
@@ -19940,8 +20559,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "शॉर्टकट के लिए एकल टाइप अमान्य है।"
+            "state" : "needs_review",
+            "value" : "मॉडिफ़ायर कुंजी के बिना एक अकेली कुंजी को शॉर्टकट के रूप में उपयोग नहीं किया जा सकता।"
           }
         },
         "hu" : {
@@ -19959,7 +20578,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単体のキーはショートカットに登録できません。"
+            "value" : "修飾キーを含まない単体のキーはショートカットに登録できません。"
           }
         },
         "ko" : {
@@ -20007,19 +20626,19 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "单独的按键类型不能被用作快捷键。"
+            "value" : "不带修饰键的单个按键不能用作快捷键。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "單獨的按鍵類型不能被用作快速鍵。"
+            "value" : "不帶修飾鍵的單一按鍵無法用作快速鍵。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "單個按鍵類型無法用作快捷鍵。"
+            "value" : "不帶變更鍵的單個按鍵無法用作快捷鍵。"
           }
         }
       }
@@ -20036,31 +20655,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Kombination „%@“ wird für die Anpassung des Kurzbefehls nicht unterstützt."
+            "value" : "Die Tastenkombination „%@“ kann nicht als Kurzbefehl verwendet werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The combination “%@” is not supported for the shortcut customization."
+            "value" : "The key combination “%@” can’t be used as a shortcut."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The combination “%@” is not supported for the shortcut customisation."
+            "value" : "The key combination “%@” can’t be used as a shortcut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La combinación “%@” no es compatible con la personalización del atajo de teclado."
+            "value" : "La combinación de teclas “%@” no se puede usar como atajo de teclado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La combinaison « %@ » n’est pas supportée comme combinaison de raccourci clavier."
+            "value" : "La combinaison de touches « %@ » ne peut pas être utilisée comme raccourci clavier."
           }
         },
         "hi" : {
@@ -20084,7 +20703,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”の組み合わせはショートカットのカスタマイズに対応していません。"
+            "value" : "“%@”の組み合わせはショートカットに使用できません。"
           }
         },
         "ko" : {
@@ -20096,7 +20715,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De combinatie '%@' wordt niet ondersteund voor het aanpassen van de toetscombinatie."
+            "value" : "De combinatie '%@' kan niet als toetscombinatie worden gebruikt."
           }
         },
         "pl" : {
@@ -20185,7 +20804,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La position du curseur après l’insertion du snippet."
+            "value" : "La position du point d’insertion après l’insertion du snippet."
           }
         },
         "hi" : {
@@ -20651,7 +21270,7 @@
       }
     },
     "UnsavedReinterpretationAlert.button.discard" : {
-      "comment" : "Refer the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -20932,7 +21551,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El documento tiene cambios sin guardar."
+            "value" : "El documento tiene cambios no guardados."
           }
         },
         "fr" : {
@@ -20974,7 +21593,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het document heeft niet-opgeslagen wijzigingen."
+            "value" : "Het document heeft niet-bewaarde wijzigingen."
           }
         },
         "pl" : {
@@ -21644,7 +22263,7 @@
       }
     },
     "UpdatedByExternalProcessAlert.message" : {
-      "comment" : "Refer to the same expression by Apple.",
+      "comment" : "refer to Apple’s translation",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
@@ -21841,7 +22460,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het bestand is gewijzigd door een andere app. Er zijn ook niet-opgeslagen wijzigingen in CotEditor."
+            "value" : "Het bestand is gewijzigd door een andere app. Er zijn ook niet-bewaarde wijzigingen in CotEditor."
           }
         },
         "pl" : {

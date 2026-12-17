@@ -121,7 +121,7 @@
       }
     },
     "Bigger" : {
-      "comment" : "menu item",
+      "comment" : "menu item; for font size change",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -240,7 +240,7 @@
       }
     },
     "Check for Updates…" : {
-      "comment" : "verb; menu item; provided only in the non-AppStore version",
+      "comment" : "verb; menu item; provided only in the non-App Store version",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -263,13 +263,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobar si hay actualizaciones…"
+            "value" : "Buscar actualizaciones…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérifier les mises à jour…"
+            "value" : "Rechercher les mises à jour…"
           }
         },
         "hi" : {
@@ -305,7 +305,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer op updates…"
+            "value" : "Zoek naar updates…"
           }
         },
         "pl" : {
@@ -423,8 +423,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg commentaartekens toe"
+            "state" : "needs_review",
+            "value" : "Voeg opmerkingstekens toe"
           }
         },
         "pl" : {
@@ -501,7 +501,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convertir sangría"
+            "value" : "convertir sangría"
           }
         },
         "fr" : {
@@ -858,7 +858,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar líneas repetidas"
+            "value" : "eliminar líneas repetidas"
           }
         },
         "fr" : {
@@ -977,7 +977,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar línea"
+            "value" : "eliminar línea"
           }
         },
         "fr" : {
@@ -1096,7 +1096,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicar línea"
+            "value" : "duplicar línea"
           }
         },
         "fr" : {
@@ -1215,7 +1215,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Codificación a “%@”"
+            "value" : "codificación a “%@”"
           }
         },
         "fr" : {
@@ -2274,7 +2274,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farbcode hinzufügen"
+            "value" : "Farbcode einfügen"
           }
         },
         "en-GB" : {
@@ -2286,7 +2286,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insertar código de color"
+            "value" : "insertar código de color"
           }
         },
         "fr" : {
@@ -2393,7 +2393,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snippet hinzufügen"
+            "value" : "Snippet einfügen"
           }
         },
         "en-GB" : {
@@ -2405,7 +2405,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insertar fragmento"
+            "value" : "insertar fragmento"
           }
         },
         "fr" : {
@@ -2512,7 +2512,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichen-Info einblenden"
+            "value" : "Zeicheninformation einblenden"
           }
         },
         "en-GB" : {
@@ -2643,7 +2643,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unir líneas"
+            "value" : "unir líneas"
           }
         },
         "fr" : {
@@ -2762,7 +2762,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finales de línea a %@"
+            "value" : "finales de línea a %@"
           }
         },
         "fr" : {
@@ -2881,7 +2881,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mover línea"
+            "value" : "mover línea"
           }
         },
         "fr" : {
@@ -3042,7 +3042,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open scriptmap"
+            "value" : "Open scriptsmap"
           }
         },
         "pl" : {
@@ -3107,7 +3107,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit gedrückter Option-Taste klicken, um das Skript im Editor zu öffnen."
+            "value" : "Klicke bei gedrückter Option-Taste, um das Skript im Editor zu öffnen."
           }
         },
         "en-GB" : {
@@ -3161,7 +3161,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Option-klik om script in bewerker te openen."
+            "value" : "Option-klik om script in editor te openen."
           }
         },
         "pl" : {
@@ -3399,7 +3399,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaardwaarden"
+            "value" : "Herstel standaardinstelling"
           }
         },
         "pl" : {
@@ -3476,7 +3476,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invertir líneas"
+            "value" : "invertir líneas"
           }
         },
         "fr" : {
@@ -4190,7 +4190,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desplazar a la izquierda"
+            "value" : "desplazar a la izquierda"
           }
         },
         "fr" : {
@@ -4232,7 +4232,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats links"
+            "value" : "Verschuif naar links"
           }
         },
         "pl" : {
@@ -4309,7 +4309,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desplazar a la derecha"
+            "value" : "desplazar a la derecha"
           }
         },
         "fr" : {
@@ -4351,7 +4351,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats rechts"
+            "value" : "Verschuif naar rechts"
           }
         },
         "pl" : {
@@ -5380,7 +5380,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barajar líneas"
+            "value" : "barajar líneas"
           }
         },
         "fr" : {
@@ -5476,7 +5476,7 @@
       }
     },
     "Smaller" : {
-      "comment" : "menu item",
+      "comment" : "menu item; for font size change",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -5618,7 +5618,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordenar líneas"
+            "value" : "ordenar líneas"
           }
         },
         "fr" : {
@@ -5779,7 +5779,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers horizontaal"
+            "value" : "Stapel editors horizontaal"
           }
         },
         "pl" : {
@@ -5898,7 +5898,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stapel bewerkers verticaal"
+            "value" : "Stapel editors verticaal"
           }
         },
         "pl" : {
@@ -6213,7 +6213,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La barra lateral sólo está disponible cuando se abre una carpeta como documento."
+            "value" : "La barra lateral solo está disponible cuando se abre una carpeta como documento."
           }
         },
         "fr" : {
@@ -6320,7 +6320,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um Steuerzeichen anzuzeigen, setze sie in den Einstellungen „Fenster“"
+            "value" : "Um Steuerzeichen anzuzeigen, setze sie in den Einstellungen „Fenster“."
           }
         },
         "en-GB" : {
@@ -6338,7 +6338,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour afficher les caractères invisibles, définissez-les dans les préférences de la Fenêtre."
+            "value" : "Pour afficher les caractères invisibles, définissez-les dans les réglages Fenêtre."
           }
         },
         "hi" : {
@@ -6374,7 +6374,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stel de onzichtbare tekens in bij de Vensterinstellingen om ze weer te geven."
+            "value" : "Stel de onzichtbare tekens in bij de vensterinstellingen om ze weer te geven."
           }
         },
         "pl" : {
@@ -6451,7 +6451,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recortar espacios en blanco finales"
+            "value" : "recortar espacios en blanco finales"
           }
         },
         "fr" : {

@@ -46,6 +46,8 @@ final class DirectoryDocument: NSDocument {
     
     weak var fileBrowserViewController: FileBrowserViewController?
     
+    private(set) lazy var gitStatusScanner = GitStatusScanner { [weak self] in self?.fileURL }
+    
     
     // MARK: Private Properties
     
@@ -67,6 +69,7 @@ final class DirectoryDocument: NSDocument {
         
         didSet {
             Task { @MainActor in
+                self.gitStatusScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
                 
                 // workaround the issue that subitem changes are notified only for the location where the presenter was registered (2026-11, macOS 27.2, FB25612177)
@@ -137,6 +140,7 @@ final class DirectoryDocument: NSDocument {
         MainActor.assumeIsolated {
             self.fileNode = FileNode(file: file)
             self.windowController?.synchronizeWindowTitleWithDocumentName()
+            self.gitStatusScanner.invalidate()
         }
     }
     
@@ -193,6 +197,7 @@ final class DirectoryDocument: NSDocument {
         }
         
         self.documentObserver = nil
+        self.gitStatusScanner.cancel()
     }
     
     
@@ -206,6 +211,8 @@ final class DirectoryDocument: NSDocument {
         
         // remake node tree if needed
         Task { @MainActor in
+            self.gitStatusScanner.invalidate()
+            
             guard let node = self.fileNode?.invalidateChildren(at: url) else { return }
             
             self.notifyNodeUpdate(at: node)
@@ -514,12 +521,12 @@ final class DirectoryDocument: NSDocument {
         
         let format = NumberingFormat { base in
             String(localized: "FileCopyFormat.single", defaultValue: "\(base) copy",
-                   comment: "duplicated form of filename")
+                   comment: "duplicated form of filename; refer to Apple’s translation in the Finder")
         } numbered: { base, count in
             // -> `NumberingFormat` reads the number only in ASCII digits without grouping separators.
             String(localized: "FileCopyFormat.numbered", defaultValue: "\(base) copy \(count)",
                    locale: Locale(identifier: "en_US_POSIX"),
-                   comment: "duplicated form of filename with number")
+                   comment: "duplicated form of filename with number; refer to Apple’s translation in the Finder")
         }
         let duplicatedURL = node.file.fileURL.appendingUniqueNumber(format: format)
         

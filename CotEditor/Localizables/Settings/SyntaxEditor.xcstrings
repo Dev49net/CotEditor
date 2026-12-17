@@ -277,7 +277,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Einen Fehler gefunden."
+                  "value" : "%lld Fehler gefunden."
                 }
               },
               "other" : {
@@ -295,7 +295,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -313,7 +313,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -331,7 +331,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se ha encontrado un error."
+                  "value" : "%lld error encontrado."
                 }
               },
               "other" : {
@@ -349,7 +349,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Une erreur trouvée."
+                  "value" : "%lld erreur trouvée."
                 }
               },
               "other" : {
@@ -445,7 +445,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Er is een fout gevonden."
+                  "value" : "%lld fout gevonden."
                 }
               },
               "other" : {
@@ -1254,7 +1254,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentar:"
+            "value" : "Blockkommentar:"
           }
         },
         "en-GB" : {
@@ -1308,7 +1308,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaar:"
+            "value" : "Blokopmerkingen:"
           }
         },
         "pl" : {
@@ -1373,7 +1373,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Trennzeichen:"
+            "value" : "Blocktrennzeichen:"
           }
         },
         "en-GB" : {
@@ -1629,7 +1629,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les syntaxes fournies ne peuvent pas être renommées."
+            "value" : "Les syntaxes intégrées ne peuvent pas être renommées."
           }
         },
         "hi" : {
@@ -1665,7 +1665,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebundelde syntaxen kunnen niet hernoemd worden."
+            "value" : "De naam van ingebouwde syntaxen kan niet worden gewijzigd."
           }
         },
         "pl" : {
@@ -1730,7 +1730,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichen-Trennzeichen:"
+            "value" : "Zeichentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -2561,7 +2561,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verteilung-URL:"
+            "value" : "Verteilungs-URL:"
           }
         },
         "en-GB" : {
@@ -2853,7 +2853,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gehele match"
+            "value" : "Gehele overeenkomst"
           }
         },
         "pl" : {
@@ -3014,7 +3014,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逸出字元"
+            "value" : "跳脫字元"
           }
         },
         "zh-HK" : {
@@ -3293,7 +3293,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mappage de fichiers"
+            "value" : "Association de fichiers"
           }
         },
         "hi" : {
@@ -3804,7 +3804,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als dit niet wordt opgegeven, worden woorden ter aanvulling van de syntaxis gegenereerd op basis van de instellingen voor markeren."
+            "value" : "Als dit niet wordt opgegeven, worden woorden ter voltooiing van de syntaxis gegenereerd op basis van de instellingen voor markeren."
           }
         },
         "pl" : {
@@ -6129,7 +6129,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichenketten-Trennzeichen:"
+            "value" : "Zeichenkettentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -6366,19 +6366,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
+            "value" : "Blockkommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "es" : {
@@ -6390,7 +6390,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les commentaires en bloc ont besoin d’un délimiteur de début et de fin."
+            "value" : "Les commentaires de bloc ont besoin d’un délimiteur de début et de fin."
           }
         },
         "hi" : {
@@ -6426,7 +6426,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaren hebben zowel begin- als eindbegrenzers nodig."
+            "value" : "Blokopmerkingen hebben zowel begin- als eindscheidingstekens nodig."
           }
         },
         "pl" : {
@@ -6616,19 +6616,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Escape-Zeichen muss ein einzelnes Zeichen in UTF-16 Code Unit sein."
+            "value" : "Das Escape-Zeichen muss aus einer einzelnen UTF-16-Codeeinheit bestehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "es" : {
@@ -6645,8 +6645,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "एस्केप वर्ण UTF-16 कोड यूनिट में एकल वर्ण होना चाहिए।"
+            "state" : "needs_review",
+            "value" : "एस्केप वर्ण एक ही UTF-16 कोड यूनिट होना चाहिए।"
           }
         },
         "hu" : {
@@ -6669,8 +6669,8 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "이스케이프 문자는 UTF-16 코드 유닛 기준 단일 문자여야 합니다."
+            "state" : "needs_review",
+            "value" : "이스케이프 문자는 단일 UTF-16 코드 유닛이어야 합니다."
           }
         },
         "nl" : {
@@ -6681,8 +6681,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Znak ucieczki musi być pojedynczym znakiem w jednostce kodowej UTF-16."
+            "state" : "needs_review",
+            "value" : "Znak ucieczki musi być pojedynczą jednostką kodową UTF-16."
           }
         },
         "pt" : {
@@ -6694,13 +6694,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Символ экранирования должен представлять собой один символ в кодовой единице UTF-16."
+            "value" : "Символ экранирования должен состоять из одной кодовой единицы UTF-16."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaçış karakteri, UTF-16 kod biriminde tek bir karakter olmalıdır."
+            "value" : "Kaçış karakteri tek bir UTF-16 kod birimi olmalıdır."
           }
         },
         "uk" : {
@@ -6712,25 +6712,25 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "转义字符必须是一个UTF-16码元字符。"
+            "value" : "转义字符必须是单个UTF-16码元。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逸出字元必須是UTF-16碼元中的單一字元。"
+            "value" : "跳脫字元必須是單一UTF-16碼元。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跳脫字元必須是UTF-16碼元當中的單一字元。"
+            "value" : "跳脫字元必須為單一UTF-16碼元。"
           }
         }
       }
     },
     "Syntax.Error.Code.nestableBlockComment" : {
-      "extractionState" : "manual",
+      "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -6741,19 +6741,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und End-Trennzeichen verwenden."
+            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und Endtrennzeichen verwenden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "es" : {
@@ -6801,7 +6801,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nestbare blokcommentaren moeten verschillende begin- en eindtekens gebruiken."
+            "value" : "Nestbare blokopmerkingen moeten verschillende begin- en eindscheidingstekens gebruiken."
           }
         },
         "pl" : {
@@ -6890,7 +6890,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expression régulière invalide."
+            "value" : "Expression régulière non valide."
           }
         },
         "hi" : {
@@ -7010,7 +7010,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completado"
+            "value" : "Autocompletado"
           }
         },
         "fr" : {
@@ -7367,7 +7367,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Block-Trennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
+            "value" : "Die Blocktrennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
           }
         },
         "en-GB" : {
@@ -7503,7 +7503,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les symboles définis ici sont également utilisés pour le surlignage syntaxique."
+            "value" : "Les délimiteurs définis ici sont également utilisés pour le surlignage syntaxique."
           }
         },
         "hi" : {
@@ -7539,7 +7539,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxmarkering."
+            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxismarkering."
           }
         },
         "pl" : {

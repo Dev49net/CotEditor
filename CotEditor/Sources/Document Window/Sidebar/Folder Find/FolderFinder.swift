@@ -165,7 +165,7 @@ import TextFind
             includesOtherFileTypes: includesOtherFileTypes,
             includesHiddenFiles: includesHiddenFiles,
             fileScope: fileScope,
-            decodingOptions: .init(candidates: EncodingManager.shared.fileEncodingCandidates)
+            decodingOptions: .init(candidates: UserDefaults.standard.fileEncodingCandidates)
         )
         let syntaxMappingTable = SyntaxManager.shared.fileMappingTable
         let progress = FolderFindProgress(findString: findString)
@@ -220,7 +220,7 @@ import TextFind
         
         self.selectionTask?.cancel()
         self.unhighlight()
-        self.selectionTask = Task { @MainActor [self] in
+        self.selectionTask = Task { [self] in
             guard
                 await self.document.openDocument(at: result.file.fileURL),
                 !Task.isCancelled

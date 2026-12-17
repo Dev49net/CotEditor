@@ -58,6 +58,7 @@ extension DefaultKeys {
     static let windowWidth = DefaultKey<Double?>("windowWidth")
     static let windowHeight = DefaultKey<Double?>("windowHeight")
     static let showLineNumbers = DefaultKey<Bool>("showLineNumbers")
+    static let showsGitChanges = DefaultKey<Bool>("showsGitChanges")
     static let showInvisibles = DefaultKey<Bool>("showInvisibles")
     static let showInvisibleNewLine = DefaultKey<Bool>("showInvisibleNewLine")
     static let showInvisibleTab = DefaultKey<Bool>("showInvisibleTab")
@@ -113,6 +114,10 @@ extension DefaultKeys {
     
     // Integration
     static let enablesRemoteEditing = DefaultKey<Bool>("enablesRemoteEditing")
+    static let prefersEditorConfig = DefaultKey<Bool>("prefersEditorConfig")
+    static let gitExecutablePath = DefaultKey<String?>("gitExecutablePath")
+    static let gitGlobalIgnoreFileBookmark = DefaultKey<Data?>("gitGlobalIgnoreFileBookmark")
+    static let folderAccessBookmarks = DefaultKey<[String: Data]>("folderAccessBookmarks")
     static let remoteEditingPort = DefaultKey<Int>("remoteEditingPort")
     
     // Donation

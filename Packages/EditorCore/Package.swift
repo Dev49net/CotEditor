@@ -13,9 +13,13 @@ let package = Package(
             "CharacterInfo",
             "Defaults",
             "DocumentFile",
+            "EditorConfig",
+            "ExceptionCatching",
             "FileEncoding",
             "FolderFind",
+            "GitClient",
             "Invisible",
+            "LineDiff",
             "LineEnding",
             "LineSort",
             "RMate",
@@ -41,13 +45,25 @@ let package = Package(
         .target(name: "DocumentFile", dependencies: ["FileEncoding", "URLUtils"]),
         .testTarget(name: "DocumentFileTests", dependencies: ["DocumentFile"]),
         
+        .target(name: "EditorConfig"),
+        .testTarget(name: "EditorConfigTests", dependencies: ["EditorConfig"]),
+        
+        .target(name: "ExceptionCatching"),
+        .testTarget(name: "ExceptionCatchingTests", dependencies: ["ExceptionCatching"]),
+        
         .target(name: "FileEncoding", dependencies: ["ValueRange"]),
         .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding"], resources: [.process("Resources")]),
         
         .target(name: "FolderFind", dependencies: ["DocumentFile", "FileEncoding", "LineEnding", "StringUtils", "TextFind"]),
         .testTarget(name: "FolderFindTests", dependencies: ["FolderFind"]),
         
+        .target(name: "GitClient", dependencies: ["FileEncoding", "LineDiff"]),
+        .testTarget(name: "GitClientTests", dependencies: ["GitClient", "LineDiff"]),
+        
         .target(name: "Invisible"),
+        
+        .target(name: "LineDiff", dependencies: ["StringUtils"]),
+        .testTarget(name: "LineDiffTests", dependencies: ["LineDiff"]),
         
         .target(name: "LineEnding", dependencies: ["StringUtils", "ValueRange"]),
         .testTarget(name: "LineEndingTests", dependencies: ["LineEnding", "StringUtils"]),

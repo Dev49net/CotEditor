@@ -59,8 +59,9 @@ struct DefaultSettings {
             .pinsThemeAppearance: false,
             
             // Window
-            .windowTabbing: -1,  // = Respect System Setting
+            .windowTabbing: -1,  // = Use System Setting
             .showLineNumbers: true,
+            .showsGitChanges: true,
             .showInvisibles: false,
             .showInvisibleNewLine: true,
             .showInvisibleTab: true,
@@ -132,6 +133,8 @@ struct DefaultSettings {
             
             // Integration
             .enablesRemoteEditing: false,
+            .prefersEditorConfig: true,
+            .folderAccessBookmarks: [:],
             .remoteEditingPort: RMateServer.defaultPort,
             
             // Donation

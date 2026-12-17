@@ -98,6 +98,11 @@ struct FilterField: NSViewRepresentable {
 
 class FilterSearchField: NSSearchField {
     
+    // MARK: Public Properties
+    
+    @Invalidating(.display) var trailingAccessoryWidth: CGFloat = 0
+    
+    
     // MARK: Lifecycle
     
     required init() {
@@ -125,6 +130,13 @@ class FilterSearchField: NSSearchField {
     
     
     // MARK: Text Field Methods
+    
+    override class var cellClass: AnyClass? {
+        
+        get { FilterSearchFieldCell.self }
+        set { super.cellClass = newValue }
+    }
+    
     
     override var recentsAutosaveName: NSSearchField.RecentsAutosaveName? {
         
@@ -163,22 +175,52 @@ class FilterSearchField: NSSearchField {
     private func invalidateSearchMenu() {
         
         let searchMenu = NSMenu(title: String(localized: "FilterField.recentMenu.label", defaultValue: "Recent Filters",
-                                              comment: "noun; menu item header; Refer to the localization for “Recent Searches” by Apple"))
+                                              comment: "noun; menu item header; refer to Apple’s translation of “Recent Searches”"))
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.label", defaultValue: "Recent Filters"), action: nil, keyEquivalent: "")
             .tag = NSSearchField.recentsTitleMenuItemTag
         searchMenu.addItem(withTitle: "", action: nil, keyEquivalent: "")
             .tag = NSSearchField.recentsMenuItemTag
         searchMenu.addItem(.separator())
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.clear.label", defaultValue: "Clear Recent Filters",
-                                             comment: "verb; menu item; Refer to the localization for “Clear Recent Searches” by Apple"),
+                                             comment: "verb; menu item; refer to Apple’s translation of “Clear Recent Searches”"),
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.clearRecentsMenuItemTag
         searchMenu.addItem(withTitle: String(localized: "FilterField.recentMenu.noItem.label", defaultValue: "No Recent Filters",
-                                             comment: "verb; menu item; Refer to the localization for “No Recent Searches” by Apple"),
+                                             comment: "noun; menu item; refer to Apple’s translation of “No Recent Searches”"),
                            action: nil, keyEquivalent: "")
             .tag = NSSearchField.noRecentsMenuItemTag
         
         self.searchMenuTemplate = searchMenu
+    }
+}
+
+
+private final class FilterSearchFieldCell: NSSearchFieldCell {
+    
+    override func searchTextRect(forBounds rect: NSRect) -> NSRect {
+        
+        let textRect = super.searchTextRect(forBounds: rect)
+        let width = self.trailingAccessoryWidth
+        
+        return (self.userInterfaceLayoutDirection == .rightToLeft)
+            ? NSRect(x: textRect.minX + width, y: textRect.minY, width: textRect.width - width, height: textRect.height)
+            : NSRect(x: textRect.minX, y: textRect.minY, width: textRect.width - width, height: textRect.height)
+    }
+    
+    
+    override func cancelButtonRect(forBounds rect: NSRect) -> NSRect {
+        
+        let width = self.trailingAccessoryWidth
+        
+        return super.cancelButtonRect(forBounds: rect)
+            .offsetBy(dx: (self.userInterfaceLayoutDirection == .rightToLeft) ? width : -width, dy: 0)
+    }
+    
+    
+    /// The width to keep clear at the trailing edge for the view placed over the field.
+    private var trailingAccessoryWidth: CGFloat {
+        
+        (self.controlView as? FilterSearchField)?.trailingAccessoryWidth ?? 0
     }
 }
 

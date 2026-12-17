@@ -32,6 +32,27 @@
 	</tr>
 
 	<tr>
+		<th>.editorconfigファイルの設定を優先</th>
+		<td><p>有効なとき、CotEditorが読み取れる<code>.editorconfig</code>ファイルの設定を、ユーザの設定より優先してエディタに適用します。詳しくは、<a href="about_editorconfig.html">EditorConfigファイルの設定を尊重する</a>を参照してください。</p></td>
+	</tr>
+
+	<tr>
+		<th>Git</th>
+		<td><p>リポジトリの読み取りに使うGitコマンドを、XcodeまたはCommand Line Toolsと一緒にインストールされたものから選択します。詳しくは、<a href="about_git.html">Gitリポジトリと連携する</a>を参照してください。</p></td>
+	</tr>
+
+	<tr>
+		<th>グローバルなGit ignoreファイル</th>
+		<td><p>すべてのリポジトリでGitが無視するファイルを列挙したファイルを選択します。選択すると、ファイルブラウザはそれらのファイルに未追跡のマークを付けなくなります。</p>
+			<p>「フォルダアクセス」リストにホームフォルダが含まれている場合は、git configで指定されたファイルが自動的に使われます。</p></td>
+	</tr>
+
+	<tr>
+		<th>フォルダアクセス</th>
+		<td><p>プロジェクトのあるフォルダを追加して、その中にあるGitリポジトリとEditorConfigファイルをCotEditorが読み取れるようにします。詳しくは、<a href="about_editorconfig.html">EditorConfigファイルの設定を尊重する</a>を参照してください。</p></td>
+	</tr>
+
+	<tr>
 		<th>rmate接続を許可</th>
 		<td><p><code>rmate</code>クライアントからリモートファイルをCotEditorで開き、保存した変更内容を送り返せるようにします。設定手順については、<a href="howto_edit_remote.html">リモートファイルを編集する</a>を参照してください。</p>
 			<p>このオプションをオフにすると、新しい接続の受け入れを停止します。すでに接続している書類の接続は維持されます。</p></td>
@@ -48,6 +69,7 @@
 <section id="cf">
 <h2>関連項目</h2>
 <ul>
+	<li><a href="about_git.html">MacのCotEditorでGitリポジトリと連携する</a></li>
 	<li><a href="settings.html">MacのCotEditorで設定を変更する</a></li>
 </ul>
 </section>

@@ -33,6 +33,14 @@
       {
         "begin" : "enumeration",
         "end" : "end"
+      },
+      {
+        "begin" : "spmd",
+        "end" : "end"
+      },
+      {
+        "begin" : "arguments",
+        "end" : "end"
       }
     ]
   },

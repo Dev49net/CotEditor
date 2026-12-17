@@ -47,6 +47,8 @@ struct FormatSettingsView: View {
     }
     
     
+    @Environment(\.locale) private var locale
+    
     @Namespace private var accessibility
     
     @AppStorage(.lineEndCharCode) private var lineEnding
@@ -134,13 +136,15 @@ struct FormatSettingsView: View {
                         self.isEncodingListPresented.toggle()
                     }
                     .sheet(isPresented: $isEncodingListPresented) {
-                        EncodingListView(defaultEncoding: self.encodingManager.defaultEncoding)
+                        EncodingListView(defaultEncoding: UserDefaults.standard.defaultEncoding)
                             .scenePadding()
                             .presentationSizing(.fitted)
                     }
                     
-                    Toggle(.init("Refer to encoding declaration in document", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Toggle(.init("Refer to encoding declarations in documents", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
+                        // workaround .fixedSize() doesn't work with this label (2027-11, macOS 27.2)
+                        // .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(2, reservesSpace: self.locale.language.languageCode.map([.spanish].contains) == true)
                 }
                 .accessibilityLabeledPair(role: .content, id: "encodingPriority", in: self.accessibility)
             }
@@ -349,7 +353,7 @@ private struct SyntaxListView: View {
         .fileDialogConfirmationLabel(.init("Action.import.label", defaultValue: "Import"))
         .confirmationDialog(.init("ImportDuplicationError.description",
                                   defaultValue: "“\(self.importingError?.name ?? String(localized: .unknown))” already exists. Do you want to replace it?",
-                                  comment: "%@ is a name of a setting. Refer to the same expression by Apple."),
+                                  comment: "%@ is a name of a setting. Refer to Apple’s translation."),
                             item: $importingError) { item in
             Button(.init("Action.replace.label", defaultValue: "Replace")) {
                 do {

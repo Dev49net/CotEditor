@@ -66,6 +66,7 @@ struct SyntaxMappingConflictView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Syntax Mapping Conflicts", tableName: "SyntaxMappingConflict", comment: "heading")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityHeading(.h1)
             Text("The following file mapping rules are registered in multiple syntaxes. CotEditor uses the first syntax automatically. To resolve conflicts, edit each syntax definition.", tableName: "SyntaxMappingConflict")
             
@@ -118,10 +119,10 @@ private struct ConflictTable: View {
         Section {
             Table(self.items, selection: $selection, sortOrder: $sortOrder) {
                 TableColumn(self.nameResource, value: \.name)
-                TableColumn(.init("Used syntax", table: "SyntaxMappingConflict", comment: "table column header"), value: \.primarySyntax) {
+                TableColumn(.init("Syntax in use", table: "SyntaxMappingConflict", comment: "table column header"), value: \.primarySyntax) {
                     Text($0.primarySyntax).fontWeight(.semibold)
                 }
-                TableColumn(.init("Duplicated syntaxes", table: "SyntaxMappingConflict", comment: "table column header"), sortUsing: KeyPathComparator(\.duplicatedSyntaxes.first)) {
+                TableColumn(.init("Duplicate syntaxes", table: "SyntaxMappingConflict", comment: "table column header"), sortUsing: KeyPathComparator(\.duplicatedSyntaxes.first)) {
                     Text($0.duplicatedSyntaxes, format: .list(type: .and, width: .narrow))
                 }
             }

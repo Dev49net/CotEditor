@@ -37,6 +37,7 @@ struct WindowSettingsView: View {
     @AppStorage(.windowHeight) private var windowHeight
     
     @AppStorage(.showLineNumbers) private var showLineNumbers
+    @AppStorage(.showsGitChanges) private var showsGitChanges
     @AppStorage(.showInvisibles) private var showInvisibles
     @AppStorage(.showInvisibleNewLine) private var showInvisibleNewLine
     @AppStorage(.showInvisibleTab) private var showInvisibleTab
@@ -72,7 +73,7 @@ struct WindowSettingsView: View {
                 
                 Picker(selection: $windowTabbing) {
                     Text(
-                        AttributedString(localized: "Respect System Setting", table: "WindowSettings", comment: "verb; menu item") +
+                        AttributedString(localized: "Use System Setting", table: "WindowSettings", comment: "verb; menu item") +
                         AttributedString(" (\(String(localized: NSWindow.userTabbingPreference.label)))",
                                          attributes: .init().foregroundColor(.secondary))
                     ).tag(-1)
@@ -140,6 +141,9 @@ struct WindowSettingsView: View {
                 
                 VStack(alignment: .leading) {
                     Toggle(.init("Line numbers", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showLineNumbers)
+                    Toggle(.init("Git changes", table: "WindowSettings", comment: "noun; checkbox; changes since last git commit"), isOn: $showsGitChanges)
+                        .disabled(!self.showLineNumbers)
+                        .padding(.leading, 20)
                     
                     Toggle(.init("Invisible characters", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showInvisibles)
                     Grid(alignment: .leading, horizontalSpacing: 12) {
@@ -183,13 +187,13 @@ struct WindowSettingsView: View {
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Toggle(.init("Wrap lines to editor width", table: "WindowSettings", comment: "Refer to the same expression in Script Editor.app"), isOn: $wrapLines)
+                    Toggle(.init("Wrap lines to editor width", table: "WindowSettings", comment: "refer to Apple’s translation in Script Editor.app"), isOn: $wrapLines)
                     HStack(alignment: .firstTextBaseline) {
-                        Toggle(.init("Indent wrapped lines by", table: "WindowSettings", comment: "Refer to the same expression in Script Editor.app"), isOn: $enablesHangingIndent)
+                        Toggle(.init("Indent wrapped lines by", table: "WindowSettings", comment: "refer to Apple’s translation in Script Editor.app"), isOn: $enablesHangingIndent)
                         StepperNumberField(value: $hangingIndentWidth, default: UserDefaults.standard[initial: .hangingIndentWidth], in: 0...99)
                             .disabled(!self.enablesHangingIndent)
-                            .accessibilityLabel(.init("wrapped line indent spaces", table: "WindowSettings", comment: "accessibility label (Refer to the same expression in Script Editor.app)"))
-                        Text("spaces", tableName: "WindowSettings", comment: "unit for indentation; Refer to the same expression in Script Editor.app")
+                            .accessibilityLabel(.init("wrapped line indent spaces", table: "WindowSettings", comment: "accessibility label; refer to Apple’s translation in Script Editor.app"))
+                        Text("spaces", tableName: "WindowSettings", comment: "unit for indentation; refer to Apple’s translation in Script Editor.app")
                     }
                 }
             }

@@ -25,7 +25,6 @@
 //
 
 import AppKit
-import Combine
 import Defaults
 import Invisible
 import LineEnding
@@ -136,6 +135,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     var deferredMagnification: CGFloat = 0
     
     var customSurroundPair: Pair<String>?
+    var numberingRule: NumberingRule = .init()
     
     var accessibilityHelpProvider: (() -> String?)?
     
@@ -145,12 +145,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     private static let textContainerInset = NSSize(width: 4, height: 6)
     
     private let minimumNonContiguousLayoutLength = 5_000_000
+    private let maximumInitialContiguousLayoutLength = 200_000
     private let minimumAutomaticCompletionLength = 3
     private let automaticCompletionDelay: TimeInterval = 0.25
     
     private let textFinder = TextFinder()
-    
-    private var spaceWidth: Double = 0
     
     private var quotePairRules: [QuotePairRule] = []
     private var matchingSymbolPairs: [SymbolPair]  { SymbolPair.braces + self.quotePairRules.map(\.pair) }
@@ -173,7 +172,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.trimTrailingWhitespace(keepingEditingPoint: true)
     }
     
-    private var fontObservers: Set<AnyCancellable> = []
+    private var fontObservers: Set<DefaultsObservation> = []
     private var windowOpacityObserver: NSKeyValueObservation?
     private var keyStateObservers: [any NSObjectProtocol] = []
     private var undoObserver: any NSObjectProtocol?
@@ -204,6 +203,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.isVerticallyResizable = true
         self.autoresizingMask = .width
         self.textContainerInset = Self.textContainerInset
+        
+        layoutManager.allowsNonContiguousLayout = textStorage.length > self.maximumInitialContiguousLayoutLength
         
         layoutManager.tabWidth = self.tabWidth
         textContainer.tabWidth = self.tabWidth
@@ -278,8 +279,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     override var rangesForUserTextChange: [NSValue]? {
         
+        // -> Sorting is costly with a lot of selections, and this is invoked on every draw.
+        guard !self.insertionLocations.isEmpty else { return self.selectedRanges }
+        
         // use sub-insertion points also for multi-text editing
-        self.insertionRanges as [NSValue]
+        return self.insertionRanges as [NSValue]
     }
     
     
@@ -294,6 +298,21 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     override func accessibilityHelp() -> String? {
         
         self.accessibilityHelpProvider?() ?? super.accessibilityHelp()
+    }
+    
+    
+    override func accessibilityHitTest(_ point: NSPoint) -> Any? {
+        
+        // workaround the issue that NSTextView fixes the attributes and lists the links in the entire text to hit-test (2026-12, macOS 27)
+        let hitsLink = MainActor.assumeIsolated {
+            let range = self.accessibilityRange(for: point)
+            
+            return range.length > 0
+                && !self.isLargeDocument
+                && self.textStorage?.attribute(.link, at: range.location, effectiveRange: nil) != nil
+        }
+        
+        return hitsLink ? super.accessibilityHitTest(point) : self
     }
     
     
@@ -793,7 +812,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // send notification asynchronously
         // -> `self.selectedRange` may not be updated yet at this timing.
-        Task { @MainActor [weak self] in
+        Task { [weak self] in
             guard let self, self.rangesForUserTextChange ?? self.selectedRanges != currentRanges else { return }
             NotificationCenter.default.post(DidLiveChangeSelectionMessage(), subject: self)
         }
@@ -939,8 +958,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 self.didChangeValue(for: \.font)
             }
             
-            self.spaceWidth = font.width(of: " ")
-            (self.textContainer as? TextContainer)?.spaceWidth = self.spaceWidth
+            (self.textContainer as? TextContainer)?.spaceWidth = font.width(of: " ")
+            
+            self.textStorage?.beginEditing()
             
             if let textStorage {
                 if font.isFixedPitch {
@@ -958,13 +978,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             (self.layoutManager as? LayoutManager)?.textFont = font
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
             
             // set to the super after updating textStorage attributes in `.invalidateDefaultParagraphStyle()`
             // to avoid the strange issue that letters change into undefined after specific characters.
             // Change the font in characters.md to reproduce this issue (2022-05, macOS 12)
             super.font = font
+            self.textStorage?.endEditing()
+            
             self.typingAttributes[.font] = font
             
             self.invalidateRestorableState()
@@ -1019,11 +1039,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         super.draw(dirtyRect)
         
         // draw page guide
-        if self.showsPageGuide {
+        if self.showsPageGuide,
+           let textContainer = self.textContainer as? TextContainer,
+           let spaceWidth = textContainer.spaceWidth
+        {
             let column = CGFloat(self.pageGuideColumn)
             let inset = self.textContainerInset.width
-            let linePadding = self.textContainer?.lineFragmentPadding ?? 0
-            let x = self.spaceWidth * column + inset + linePadding + 2  // +2 px for an esthetic adjustment
+            let x = spaceWidth * column + inset + textContainer.lineFragmentPadding + 2  // +2 px for an esthetic adjustment
             let isRTL = (self.baseWritingDirection == .rightToLeft)
             
             let guideRect = NSRect(x: isRTL ? self.bounds.width - x : x,
@@ -1193,6 +1215,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                  #selector(duplicateLine),
                  #selector(deleteLine),
                  #selector(joinLines),
+                 #selector(insertNumbers),
                  #selector(trimTrailingWhitespace(_:)),
                  #selector(patternSort),
                  #selector(insertSnippet),
@@ -1292,6 +1315,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     // MARK: Public Accessors
     
+    /// Whether the document is large enough to avoid processing the entire text during editing.
+    var isLargeDocument: Bool {
+        
+        self.string.length > self.minimumNonContiguousLayoutLength
+    }
+    
+    
     /// Tab width in number of spaces.
     var tabWidth: Int = 4 {
         
@@ -1305,14 +1335,12 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             
             self.invalidateRestorableState()
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
     
     /// The line height multiple.
-    var lineHeight: Double = 1.2 {
+    var lineHeight: Double = 1.3 {
         
         didSet {
             lineHeight = (lineHeight > 0) ? lineHeight : 1
@@ -1320,8 +1348,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             guard lineHeight != oldValue else { return }
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
@@ -1409,13 +1435,23 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     func setFont(type: FontType, defaults: UserDefaults = .standard) {
         
         self.fontObservers = [
-            defaults.publisher(for: .fontKey(for: type), initial: true)
-                .sink { [unowned self] _ in self.font = defaults.font(for: type) },
-            defaults.publisher(for: .ligature(for: type), initial: true)
-                .sink { [unowned self] in self.ligature = $0 ? .standard : .none },
-            defaults.publisher(for: .antialias(for: type), initial: true)
-                .sink { [unowned self] in self.usesAntialias = $0 },
+            defaults.observe(.fontKey(for: type), initial: true) { [unowned self] _ in
+                self.font = defaults.font(for: type)
+            },
+            defaults.observe(.ligature(for: type), initial: true) { [unowned self] in
+                self.ligature = $0 ? .standard : .none
+            },
+            defaults.observe(.antialias(for: type), initial: true) { [unowned self] in
+                self.usesAntialias = $0
+            },
         ]
+    }
+    
+    
+    /// Trims trailing whitespace immediately if the automatic trimming is scheduled.
+    func performScheduledWhitespaceTrimming() {
+        
+        self.trimTrailingWhitespaceTask.fire()
     }
     
     
@@ -1517,6 +1553,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // -> Reduce the text color update as much as possible since it updates
         //    the color in the Color panel (2025-11, macOS 26.2)
         if self.textColor != theme.text.color {
+            self.textStorage?.beginEditing()
             self.textColor = theme.text.color
             
             // workaround for a TextKit issue where textColor update can leave
@@ -1524,6 +1561,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             if let font {
                 self.textStorage?.addAttribute(.font, value: font, range: self.string.nsRange)
             }
+            self.textStorage?.endEditing()
             
         } else if self.typingAttributes[.foregroundColor] as? NSColor != theme.text.color {
             // for case when the textView was created for sub split editor
@@ -1596,6 +1634,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         assert(Thread.isMainThread)
         
+        // wait for the initial font to apply the line height and tab width together
+        guard let spaceWidth = (self.textContainer as? TextContainer)?.spaceWidth else { return }
+        
         let paragraphStyle = (self.defaultParagraphStyle ?? .default).mutable
         
         // set line height
@@ -1605,10 +1646,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         paragraphStyle.lineHeightMultiple = self.lineHeight
         
         // calculate tab interval
-        if let font = self.font {
-            paragraphStyle.tabStops = []
-            paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * font.width(of: " ")
-        }
+        paragraphStyle.tabStops = []
+        paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * spaceWidth
         
         // update the paragraph style only when it actually changed
         // -> This condition is certainly met on the first time because the initial values of defaultParagraphStyle are zero. (2024-02, macOS 14)
@@ -1619,13 +1658,15 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             self.defaultParagraphStyle = paragraphStyle
             self.typingAttributes[.paragraphStyle] = paragraphStyle
             self.textStorage?.addAttribute(.paragraphStyle, value: paragraphStyle, range: self.string.range)
-            self.needsUpdateInsertionIndicators = true
         }
         
         // tell line height also to scroll view so that scroll view can scroll line by line
         if let lineHeight = (self.layoutManager as? LayoutManager)?.lineHeight {
             self.enclosingScrollView?.lineScroll = lineHeight
         }
+        
+        self.needsUpdateLineHighlight = true
+        self.needsUpdateInsertionIndicators = true
     }
     
     
@@ -1668,9 +1709,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // disable non-contiguous layout on vertical layout (2016-06, OS X 10.11 - macOS 26)
         // -> Otherwise by vertical layout, the view scrolls occasionally a bit on typing.
-        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation == .vertical)
-            ? false
-            : self.string.length > self.minimumNonContiguousLayoutLength
+        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation != .vertical) && self.isLargeDocument
     }
     
     

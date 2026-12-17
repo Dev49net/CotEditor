@@ -116,6 +116,20 @@
         "identifier" : "RMateTests",
         "name" : "RMateTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "LineDiffTests",
+        "name" : "LineDiffTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "GitClientTests",
+        "name" : "GitClientTests"
+      }
     }
   ],
   "version" : 1

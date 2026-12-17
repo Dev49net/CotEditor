@@ -150,7 +150,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Code invalide"
+            "value" : "Code non valide"
           }
         },
         "hi" : {
@@ -305,7 +305,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recente"
+            "value" : "Recent"
           }
         },
         "pl" : {

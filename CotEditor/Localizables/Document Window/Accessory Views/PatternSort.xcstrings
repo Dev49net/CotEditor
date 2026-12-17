@@ -863,7 +863,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Motif invalide"
+            "value" : "Motif non valide"
           }
         },
         "hi" : {
@@ -1373,7 +1373,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recente"
+            "value" : "Recent"
           }
         },
         "pl" : {
@@ -2494,30 +2494,30 @@
         }
       }
     },
-    "Use captured group:" : {
+    "Use capture group:" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Použít zachycenou skupinu:"
+            "value" : "Použít zachytávací skupinu:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "erfasste Gruppe benutzen:"
+            "value" : "Erfassungsgruppe verwenden:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use captured group:"
+            "value" : "Use capture group:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar grupo capturado:"
+            "value" : "Usar grupo de captura:"
           }
         },
         "fr" : {
@@ -2528,8 +2528,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "कैप्चर किया समूह उपयोग करें :"
+            "state" : "needs_review",
+            "value" : "कैप्चर समूह उपयोग करें :"
           }
         },
         "hu" : {
@@ -2541,13 +2541,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa il gruppo acquisito:"
+            "value" : "Usa il gruppo di acquisizione:"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "キャプチャされたグループを使用:"
+            "value" : "キャプチャグループを使用:"
           }
         },
         "ko" : {
@@ -2559,19 +2559,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik vastgelegde groep:"
+            "value" : "Gebruik capturegroep:"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Użyj przechwyconej grupy:"
+            "state" : "needs_review",
+            "value" : "Użyj grupy przechwytującej:"
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar Grupo Capturado:"
+            "state" : "needs_review",
+            "value" : "Usar Grupo de Captura:"
           }
         },
         "ru" : {
@@ -2583,7 +2583,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yakalanan grup kullan:"
+            "value" : "Yakalama grubunu kullan:"
           }
         },
         "uk" : {
@@ -2601,13 +2601,13 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用捕獲組："
+            "value" : "使用擷取群組："
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用捕捉組："
+            "value" : "使用截取群組："
           }
         }
       }
